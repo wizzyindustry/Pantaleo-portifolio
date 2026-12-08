@@ -64,20 +64,39 @@ Whether engineering responsive websites, designing memorable brand logos, creati
 ```text
 portifolio/
 ├── index.html              # Main landing page (hero, trust factors, FAQ, CTA)
+├── 404.html                # Friendly "page not found" screen
 ├── pages/
 │   ├── about.html          # Origin story, core values, mission & skills
 │   ├── work.html           # Detailed service packages & benefits
 │   ├── gallary.html        # Filterable visual showcase (Web, Graphics, Posters, Logos)
-│   └── contact.html        # Interactive contact form, WhatsApp lead integration & pricing
+│   ├── contact.html        # Interactive contact form, WhatsApp lead integration & pricing
+│   ├── qrcode.html         # QR code generator tool
+│   ├── whatsapp.html       # WhatsApp redirect page
+│   └── survey.html         # Client feedback survey (Swahili)
+├── admin/                  # Admin dashboard & settings (demo)
 ├── assets/
 │   ├── icons/              # Brand icons & logo variations
 │   ├── images/             # Showcase artwork, project mockups & profile imagery
 │   └── resume/             # Downloadable professional CV/Resume (PDF)
 ├── css/
-│   └── style.css           # Custom styles, responsive grid & animations
+│   ├── tokens.css          # Design tokens: colours, type scale, spacing, motion
+│   ├── core.css            # Shared bits: loader, offline screen, focus, skip link
+│   ├── style.css           # Site layout, components, pages & animations
+│   ├── tools.css           # QR, WhatsApp & survey tool pages
+│   └── admin.css           # Admin dashboard
 ├── js/
-│   ├── loader.js           # Page transition animations
-│   └── scroll.js           # Smooth scroll navigation & back-to-top handler
+│   ├── loader.js           # Square-grid page loader (min ~0.5 s, max ~4 s)
+│   ├── nav.js              # Mobile menu & active link
+│   ├── scroll.js           # Back-to-top button & scroll progress fallback
+│   ├── reveal.js           # Scroll reveal animations (both directions)
+│   ├── network.js          # Offline screen & reconnect check
+│   ├── media.js            # Fallback for images that fail to load
+│   ├── gallery.js          # Gallery filters
+│   ├── contact.js          # Contact form: validation, WhatsApp & email
+│   ├── qrcode.js           # QR code generator
+│   ├── whatsapp.js         # WhatsApp redirect
+│   ├── survey.js           # Survey steps
+│   └── admin.js            # Admin dashboard
 └── README.md               # Portfolio overview and biography
 ```
 
