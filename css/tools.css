@@ -1,0 +1,303 @@
+/* ==========================================================================
+   TOOL PAGES — QR generator, WhatsApp redirect, Swahili survey.
+   Loaded after tokens.css, core.css and style.css; replaces the inline
+   <style> blocks those pages used to have.
+     1. Shared single-card layout
+     2. QR generator
+     3. WhatsApp redirect
+     4. Survey
+   ========================================================================== */
+
+/* 1. Shared single-card layout ------------------------------------------- */
+.tool-page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: var(--space-6) var(--space-4);
+}
+
+.tool-card-panel {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: var(--space-10) var(--space-8);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    overflow: hidden;
+}
+
+.tool-card-panel--wide {
+    max-width: 480px;
+    padding: 0;
+    text-align: left;
+}
+
+.tool-logo {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto var(--space-5);
+    padding: var(--space-3);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    background: #fff;
+}
+
+.tool-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tool-title {
+    margin-bottom: var(--space-2);
+    font-size: var(--fs-h3);
+}
+
+.tool-subtitle {
+    margin-bottom: var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--fs-small);
+}
+
+.tool-stack {
+    display: grid;
+    gap: var(--space-3);
+    text-align: left;
+}
+
+.tool-stack .btn {
+    width: 100%;
+}
+
+/* 2. QR generator ---------------------------------------------------------- */
+.qr-result {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+}
+
+.qr-output {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+}
+
+.qr-output img,
+.qr-output canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .qr-result:not([hidden]) {
+        animation: tool-pop var(--dur-slow) var(--ease-out);
+    }
+}
+
+/* 3. WhatsApp redirect ----------------------------------------------------- */
+.spinner {
+    width: 44px;
+    height: 44px;
+    margin: var(--space-6) auto;
+    border: 4px solid rgba(99, 179, 237, 0.2);
+    border-top-color: var(--color-accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.dots::after {
+    content: "";
+    animation: dots 1.5s steps(1, end) infinite;
+}
+
+@keyframes dots {
+    0% { content: "."; }
+    33% { content: ".."; }
+    66% { content: "..."; }
+}
+
+/* 4. Survey ---------------------------------------------------------------- */
+.survey__progress {
+    --progress: 0.2;
+    height: 6px;
+    background: rgba(99, 179, 237, 0.15);
+}
+
+.survey__progress-bar {
+    height: 100%;
+    background: var(--gradient-accent);
+    transform: scaleX(var(--progress));
+    transform-origin: 0 50%;
+    transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.survey__header {
+    padding: var(--space-8) var(--space-6) var(--space-4);
+    text-align: center;
+}
+
+.survey__mark {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 1.4rem;
+    font-weight: var(--fw-bold);
+}
+
+.survey__step-title {
+    font-size: 1.2rem;
+}
+
+.survey__step-title:focus {
+    outline: none;
+}
+
+.survey__step-desc {
+    color: var(--color-text-subtle);
+    font-size: var(--fs-caption);
+}
+
+.step {
+    display: none;
+    padding: var(--space-4) var(--space-6) var(--space-8);
+}
+
+.step.is-active {
+    display: grid;
+    gap: var(--space-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .step.is-active {
+        animation: tool-pop var(--dur-slow) var(--ease-out);
+    }
+}
+
+.step .field__label {
+    margin-top: var(--space-2);
+}
+
+.options {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: rgba(6, 15, 34, 0.35);
+    color: var(--color-text);
+    font-size: var(--fs-small);
+    text-align: left;
+    transition: border-color var(--dur-fast) var(--ease-standard),
+        background-color var(--dur-fast) var(--ease-standard);
+}
+
+.opt:hover {
+    border-color: var(--blue-400);
+}
+
+.opt[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: rgba(0, 208, 255, 0.12);
+    color: var(--color-accent);
+    font-weight: var(--fw-semibold);
+}
+
+.stars-wrap {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: rgba(6, 15, 34, 0.35);
+    text-align: center;
+}
+
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.star {
+    padding: var(--space-1);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--color-text-subtle);
+    font-size: 2rem;
+    line-height: 1;
+    transition: transform var(--dur-fast) var(--ease-standard),
+        color var(--dur-fast) var(--ease-standard);
+}
+
+.star:hover {
+    transform: scale(1.15);
+}
+
+.star.is-preview { color: #ffdb70; }
+.star.is-on { color: #ffb400; }
+
+.rating-text {
+    min-height: 1.4em;
+    color: var(--color-accent);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+}
+
+.survey__buttons {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.survey__buttons .btn {
+    flex: 1;
+    padding-inline: var(--space-4);
+}
+
+.step-loader {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-raised);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-3);
+    background: rgba(10, 26, 54, 0.94);
+    color: var(--color-text-muted);
+    font-size: var(--fs-small);
+}
+
+.step-loader .spinner {
+    margin: 0;
+}
+
+@keyframes tool-pop {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
