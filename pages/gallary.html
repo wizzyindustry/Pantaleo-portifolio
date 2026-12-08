@@ -2,6 +2,30 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emanuel Pantaleo | Gallery</title>
+    <meta name="description"
+        content="Portfolio gallery of Emanuel Pantaleo - web projects, graphics, event posters and logo designs.">
+    <link rel="canonical" href="https://pantaleo-protifolio.netlify.app/pages/gallary.html">
+    <meta name="theme-color" content="#0a1a36">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Emanuel Pantaleo">
+    <meta property="og:title" content="Gallery | Emanuel Pantaleo">
+    <meta property="og:description" content="Web projects, graphics, event posters and logo designs.">
+    <meta property="og:url" content="https://pantaleo-protifolio.netlify.app/pages/gallary.html">
+    <meta property="og:image" content="https://pantaleo-protifolio.netlify.app/assets/icons/panta%20logo-01.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Gallery | Emanuel Pantaleo">
+    <meta name="twitter:description" content="Web projects, graphics, event posters and logo designs.">
+    <meta name="twitter:image" content="https://pantaleo-protifolio.netlify.app/assets/icons/panta%20logo-01.jpg">
+
+    <link rel="icon" href="/assets/icons/panta%20logo-07.png" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/icons/panta%20logo-07.png">
+
+    <script>document.documentElement.classList.add("js");</script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T45WWDJSTZ"></script>
     <script>
@@ -12,207 +36,236 @@
         gtag('config', 'G-T45WWDJSTZ');
     </script>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emanuel Pantaleo | Gallary</title>
-    <link rel="stylesheet" href="/css/style.css" type="text/css">
-    <link rel="icon" href="/assets/icons/panta logo-07.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/core.css">
+    <link rel="stylesheet" href="/css/style.css">
 
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/network.js" defer></script>
+    <script src="/js/nav.js" defer></script>
+    <script src="/js/scroll.js" defer></script>
+    <script src="/js/reveal.js" defer></script>
+    <script src="/js/media.js" defer></script>
+    <script src="/js/gallery.js" defer></script>
 </head>
 
 <body>
-    <!---scroll bar ----->
-    <div class="bar">
-        <div class="scroll-bar"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="loader" data-loader role="status">
+        <div class="loader__grid" aria-hidden="true">
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+        </div>
+        <span class="sr-only">Loading…</span>
     </div>
 
-    <div class="intro-loader">
-        <h1 class="name">GALLARY/</h1>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar"></div>
     </div>
 
-    <!-----scroll up button ------>
-    <button id="scrollup" title="Go to up">Up</button>
-
-
-    <header class="top-bar">
-        <a href="/index.html" class="logo"><img src="/assets/icons/panta logo-01.jpg" loading="lazy"
-                alt="emanuel logo"></a>
-        <h1 class="logo-title"><a href="/index.html">Emanuel Pantaleo</a></h1>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="/index.html">Home</a></li>
-                <li><a href="/pages/about.html">About</a></li>
-                <li><a href="/pages/work.html">Work</a></li>
-                <li><a href="/pages/contact.html">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="/" aria-label="Emanuel Pantaleo, home">
+                <img class="brand__logo" src="/assets/icons/panta%20logo-07.png" alt="" width="40" height="40">
+                <span class="brand__name">Emanuel Pantaleo</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bar" aria-hidden="true"></span>
+                <span class="sr-only">Open menu</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/pages/about.html">About</a></li>
+                    <li><a class="site-nav__link" href="/pages/work.html">Work</a></li>
+                    <li><a class="site-nav__link" href="/pages/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <div class="gallary">
-            <div class="gallary-header">
-                <h1>Gallary</h1>
-                <p>Here are some of my favorite photos</p>
-                <div class="btn">
-                    <a href="#web" class="btn-filter">Web</a>
-                    <a href="#graphics" class="btn-filter">Graphics</a>
-                    <a href="#poster" class="btn-filter">Posters</a>
-                    <a href="#logo" class="btn-filter">Logos</a>
+    <main class="site-main gallery-page" id="main" tabindex="-1">
+
+        <section class="page-hero" aria-labelledby="gallery-title">
+            <div class="container">
+                <div class="page-hero__inner">
+                    <h1 id="gallery-title">Gallery</h1>
+                    <p class="page-hero__lead">Here are some of my favorite photos</p>
+                    <nav class="filter-bar" data-gallery-filters aria-label="Gallery categories">
+                        <a href="#gallery" class="filter-btn" data-filter="all">All</a>
+                        <a href="#web" class="filter-btn" data-filter="web">Web</a>
+                        <a href="#graphics" class="filter-btn" data-filter="graphics">Graphics</a>
+                        <a href="#poster" class="filter-btn" data-filter="poster">Posters</a>
+                        <a href="#logo" class="filter-btn" data-filter="logo">Logos</a>
+                    </nav>
+                    <p class="sr-only" id="gallery-status" role="status" aria-live="polite"></p>
                 </div>
             </div>
+        </section>
 
-            <!-----Graphics filter gallary ------>
-            <div class="gallary-body-container" id="graphics">
-                <h1>Graphics</h1>
-                <div class="gallary-body">
-                    <div class="gallary-img">
-                        <img src="/assets/images/angle-application-window.jpg" loading="lazy" alt="">
+        <div class="section" id="gallery">
+            <div class="container">
+
+                <!-- Graphics -->
+                <section class="gallery-section" id="graphics" data-category="graphics"
+                    aria-labelledby="graphics-title">
+                    <h2 class="gallery-section__title" id="graphics-title">Graphics</h2>
+                    <div class="gallery-grid" data-reveal-stagger="60">
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/angle-application-window.jpg" width="1080" height="1350"
+                                alt="University of Dodoma postgraduate application poster" loading="lazy"
+                                decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/4th%20nov%202026.png"
+                                width="1080" height="1350" alt="Social media poster design, 4 November 2026"
+                                loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/welcome%201st%20year.jpg" width="1080" height="1350"
+                                alt="Welcome first-year students poster" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/poster%20desing.png"
+                                width="1080" height="1350" alt="Poster design" loading="lazy" decoding="async">
+                        </figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/poster%20in%20illustrator.png" width="4500" height="5625"
+                                alt="Poster designed in Adobe Illustrator" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/wizzy%20games%20poster.jpg" width="1080" height="1350"
+                                alt="Wizzy Games poster" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/edinas%20posters.png"
+                                width="1080" height="1350" alt="Edina's promotional poster design" loading="lazy"
+                                decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/witness%20flyer.png"
+                                width="2480" height="3508" alt="Witness event flyer" loading="lazy" decoding="async">
+                        </figure>
                     </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/4th nov 2026.png" loading="lazy" alt="">
+                </section>
+
+                <!-- Web -->
+                <section class="gallery-section" id="web" data-category="web" aria-labelledby="web-title">
+                    <h2 class="gallery-section__title" id="web-title">Web</h2>
+                    <div class="gallery-grid gallery-grid--landscape" data-reveal-stagger="60">
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/leaguehub%20image.png" width="1188" height="791"
+                                alt="League Hub website" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/tunza%20waleti%20image.png" width="1857" height="1112"
+                                alt="Tunza Waleti website" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/techconnection.png"
+                                width="1892" height="968" alt="Tech Connection website" loading="lazy"
+                                decoding="async"></figure>
                     </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/welcome 1st year.jpg" loading="lazy" alt="">
+                </section>
+
+                <!-- Posters -->
+                <section class="gallery-section" id="poster" data-category="poster" aria-labelledby="poster-title">
+                    <h2 class="gallery-section__title" id="poster-title">Posters</h2>
+                    <div class="gallery-grid" data-reveal-stagger="60">
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/edinas%20posters.png"
+                                width="1080" height="1350" alt="Edina's promotional poster design" loading="lazy"
+                                decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/welcome%20to%20cyber%20club%20poster.png" width="4564"
+                                height="5640" alt="Welcome to Cyber Club poster" loading="lazy" decoding="async">
+                        </figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/flyer%202.png"
+                                width="2480" height="3508" alt="Promotional flyer design" loading="lazy"
+                                decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/need%20graphic%20designer.jpg" width="1280" height="1920"
+                                alt="Graphic designer hiring poster" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/hiring%202.png"
+                                width="2480" height="3508" alt="We're hiring poster" loading="lazy" decoding="async">
+                        </figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/happy%20customer%20week.jpg" width="4500" height="5655"
+                                alt="Happy Customer Week poster" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/nyerere%20day%20poster.jpg" width="1080" height="1350"
+                                alt="Nyerere Day commemorative poster" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/4th%20nov%202026.png"
+                                width="1080" height="1350" alt="Social media poster design, 4 November 2026"
+                                loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/witness%20flyer.png"
+                                width="2480" height="3508" alt="Witness event flyer" loading="lazy" decoding="async">
+                        </figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/5th%20nov%202026.jpg"
+                                width="1080" height="1080" alt="Social media poster design, 5 November 2026"
+                                loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/6th%20nov%202026-01.jpg" width="2262" height="2825"
+                                alt="Social media poster design, 6 November 2026" loading="lazy" decoding="async">
+                        </figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/poster%2002(beauty%20poster).jpg" width="1080" height="1350"
+                                alt="Beauty poster design" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/poster%2003.jpg"
+                                width="1080" height="1350" alt="Poster design" loading="lazy" decoding="async">
+                        </figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img
+                                src="/assets/images/stephen%20curry%20nba%20poster.jpg" width="1080" height="1350"
+                                alt="Stephen Curry NBA poster" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/poster%2001.jpg"
+                                width="1080" height="1350" alt="Poster design" loading="lazy" decoding="async">
+                        </figure>
                     </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/poster desing.png" loading="lazy" alt="">
+                </section>
+
+                <!-- Logos -->
+                <section class="gallery-section" id="logo" data-category="logo" aria-labelledby="logo-title">
+                    <h2 class="gallery-section__title" id="logo-title">Logos</h2>
+                    <div class="gallery-grid gallery-grid--square" data-reveal-stagger="60">
+                        <figure class="gallery-item gallery-item--contain" data-reveal="zoom"><img
+                                src="/assets/icons/panta%20logo-01.jpg" width="2108" height="2108"
+                                alt="Emanuel Pantaleo EP logo, blue" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item gallery-item--contain" data-reveal="zoom"><img
+                                src="/assets/icons/panta%20logo-02.jpg" width="2108" height="2108"
+                                alt="Emanuel Pantaleo EP logo, variation 2" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item gallery-item--contain" data-reveal="zoom"><img
+                                src="/assets/images/Artboard%201@2x-100.jpg" width="400" height="400"
+                                alt="Logo design artboard" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item gallery-item--contain" data-reveal="zoom"><img
+                                src="/assets/icons/panta%20logo-04.jpg" width="2108" height="2108"
+                                alt="Emanuel Pantaleo EP logo, variation 4" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item gallery-item--contain" data-reveal="zoom"><img
+                                src="/assets/icons/panta%20logo-05.jpg" width="2108" height="2108"
+                                alt="Emanuel Pantaleo EP logo, variation 5" loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item gallery-item--contain" data-reveal="zoom"><img
+                                src="/assets/images/wizzy%20logo.png" width="1080" height="1350" alt="Wizzy logo"
+                                loading="lazy" decoding="async"></figure>
+                        <figure class="gallery-item gallery-item--contain" data-reveal="zoom"><img
+                                src="/assets/images/primary%20logo.png" width="824" height="824" alt="Primary logo design"
+                                loading="lazy" decoding="async"></figure>
                     </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/poster in illustrator.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/wizzy games poster.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/edinas posters.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/witness flyer.png" loading="lazy" alt="">
-                    </div>
-                </div>
+                </section>
+
             </div>
-
-
-
-            <!----web filter gallary ------>
-            <div class="gallary-body-container" id="web">
-                <h1>Web</h1>
-                <div class="gallary-body">
-                    <div class="gallary-img">
-                        <img src="/assets/images/leaguehub image.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/tunza waleti image.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/techconnection.png" loading="lazy" alt="">
-                    </div>
-                </div>
-            </div>
-
-
-
-            <!----poster filter gallary ------>
-            <div class="gallary-body-container" id="poster">
-                <h1>Poster</h1>
-                <div class="gallary-body">
-                    <div class="gallary-img">
-                        <img src="/assets/images/edinas posters.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/welcome to cyber club poster.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/flyer 2.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/need graphic designer.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/hiring 2.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/happy customer week.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/nyerere day poster.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/4th nov 2026.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/edinas posters.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/witness flyer.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/5th nov 2026.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/6th nov 2026-01.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/poster 02(beauty poster).jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/poster 03.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/stephen curry nba poster.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/poster 01.jpg" loading="lazy" alt="">
-                    </div>
-                </div>
-            </div>
-
-            <!----logo filter gallary ------->
-            <div class="gallary-body-container" id="logo">
-                <h1>Logo</h1>
-                <div class="gallary-body">
-                    <div class="gallary-img">
-                        <img src="/assets/icons/panta logo-01.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/icons/panta logo-02.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/Artboard 1@2x-100.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/icons/panta logo-04.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/icons/panta logo-05.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/wizzy logo.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/primary logo.png" loading="lazy" alt="">
-                    </div>
-                </div>
-            </div>
-
         </div>
-
     </main>
 
-
-    <script src="/js/loader.js"></script>
-
-    <script src="/js/scroll.js"></script>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>Made by <a href="#" class="footer-link">Emanuel Pantaleo
-                <span class="tooltip-box">
-                    Thanks for view my portfolio
-                </span>
-            </a></p>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>Made by <a class="footer-credit" href="/pages/about.html">Emanuel Pantaleo<span
+                        class="footer-credit__tooltip" aria-hidden="true">Thanks for viewing my portfolio</span></a></p>
+            <nav aria-label="Footer">
+                <ul class="site-footer__nav">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about.html">About</a></li>
+                    <li><a href="/pages/work.html">Work</a></li>
+                    <li><a href="/pages/gallary.html" aria-current="page">Gallery</a></li>
+                    <li><a href="/pages/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </footer>
+
+    <button class="scroll-top" type="button" data-scroll-top aria-label="Back to top"><i class="uil uil-arrow-up"
+            aria-hidden="true"></i></button>
 </body>
 
 </html>

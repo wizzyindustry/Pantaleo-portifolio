@@ -2,6 +2,32 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emanuel Pantaleo | About</title>
+    <meta name="description"
+        content="Learn more about Emanuel Pantaleo - origin story, mission statement, core values, and approach to digital solutions.">
+    <link rel="canonical" href="https://pantaleo-protifolio.netlify.app/pages/about.html">
+    <meta name="theme-color" content="#0a1a36">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Emanuel Pantaleo">
+    <meta property="og:title" content="About Emanuel Pantaleo">
+    <meta property="og:description"
+        content="Origin story, mission statement, core values, and approach to digital solutions.">
+    <meta property="og:url" content="https://pantaleo-protifolio.netlify.app/pages/about.html">
+    <meta property="og:image" content="https://pantaleo-protifolio.netlify.app/assets/images/owner.jpeg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="About Emanuel Pantaleo">
+    <meta name="twitter:description"
+        content="Origin story, mission statement, core values, and approach to digital solutions.">
+    <meta name="twitter:image" content="https://pantaleo-protifolio.netlify.app/assets/images/owner.jpeg">
+
+    <link rel="icon" href="/assets/icons/panta%20logo-07.png" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/icons/panta%20logo-07.png">
+
+    <script>document.documentElement.classList.add("js");</script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T45WWDJSTZ"></script>
     <script>
@@ -12,95 +38,89 @@
         gtag('config', 'G-T45WWDJSTZ');
     </script>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Learn more about Emanuel Pantaleo - origin story, mission statement, core values, and approach to digital solutions.">
-    <title>Emanuel Pantaleo | About</title>
-    <link rel="stylesheet" href="/css/style.css" type="text/css">
-    <link rel="icon" href="/assets/icons/panta logo-07.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/core.css">
+    <link rel="stylesheet" href="/css/style.css">
 
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/network.js" defer></script>
+    <script src="/js/nav.js" defer></script>
+    <script src="/js/scroll.js" defer></script>
+    <script src="/js/reveal.js" defer></script>
+    <script src="/js/media.js" defer></script>
 </head>
 
 <body>
-    <!---scroll bar ----->
-    <div class="bar">
-        <div class="scroll-bar"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="loader" data-loader role="status">
+        <div class="loader__grid" aria-hidden="true">
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+        </div>
+        <span class="sr-only">Loading…</span>
     </div>
 
-    <div class="intro-loader">
-        <h1 class="name">ABOUT/</h1>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar"></div>
     </div>
 
-    <!-----scroll up button ------>
-    <button id="scrollup" title="Go to up">Up</button>
-
-    <script src="/js/scroll.js"></script>-
-
-
-    <script src="/js/loader.js">
-        // window.addEventListener("load", () => {
-
-        //     const name = document.querySelector(".name");
-        //     const intro = document.querySelector(".intro-loader");
-
-        //     setTimeout(() => {
-        //         name.style.opacity = "1";
-        //         name.style.transform = "translateY(0)";
-        //     }, 300);
-
-        //     setTimeout(() => {
-        //         intro.style.top = "-100%";
-        //     }, 2000);
-
-        // });
-    </script>
-
-    <div class="app-container">
-        <!-- Header Navigation -->
-        <header class="top-bar">
-            <div class="logo">
-                <a href="/index.html"><img src="/assets/icons/panta logo-01.jpg" loading="lazy" alt="emanuel logo"></a>
-            </div>
-            <h1 class="logo-title"><a href="/index.html">Emanuel Pantaleo</a></h1>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="/index.html">Home</a></li>
-                    <li><a href="/pages/about.html" class="active">About</a></li>
-                    <li><a href="/pages/work.html">Work</a></li>
-                    <li><a href="/pages/contact.html">Contact</a></li>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="/" aria-label="Emanuel Pantaleo, home">
+                <img class="brand__logo" src="/assets/icons/panta%20logo-07.png" alt="" width="40" height="40">
+                <span class="brand__name">Emanuel Pantaleo</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bar" aria-hidden="true"></span>
+                <span class="sr-only">Open menu</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/pages/about.html" aria-current="page">About</a></li>
+                    <li><a class="site-nav__link" href="/pages/work.html">Work</a></li>
+                    <li><a class="site-nav__link" href="/pages/contact.html">Contact</a></li>
                 </ul>
             </nav>
-        </header>
+        </div>
+    </header>
 
-        <!-- Main Content Area -->
-        <main class="about-page">
-            <!-- Hero / Profile Header -->
-            <section class="about-hero">
-                <div class="profile-frame">
-                    <img class="profile-img" src="/assets/images/owner.jpeg" alt="Emanuel Pantaleo">
-                </div>
-                <div class="hero-text">
-                    <span class="badge">
-                        <h4>About Emanuel Pantaleo</h4>
-                    </span>
-                    <h2>Crafting Purposeful Digital Experiences</h2>
-                    <p class="tagline">Building modern, intuitive solutions grounded in clarity, technical excellence,
-                        and genuine human connection.</p>
-                </div>
-                <a class="resume" href="/assets/resume/Emanuel_Pantaleo_Resume.pdf"
-                    download="Emanue Pantaleo resume"><button>Download
-                        Resume<i class="uil uil-arrow-down"></i></button></a>
-            </section>
+    <main class="site-main" id="main" tabindex="-1">
 
-            <!-- Origin Story -->
-            <section class="content-section origin-story">
-                <div class="section-header">
-                    <i class="uil uil-compass section-icon"></i>
-                    <h2>My Origin Story</h2>
+        <!-- Profile hero -->
+        <section class="page-hero" aria-labelledby="about-title">
+            <div class="container">
+                <div class="profile">
+                    <img class="profile__photo" src="/assets/images/owner.jpeg" width="810" height="1080"
+                        alt="Portrait of Emanuel Pantaleo" fetchpriority="high">
+                    <div class="profile__body">
+                        <span class="badge"><span class="badge__text">About Emanuel Pantaleo</span></span>
+                        <h1 id="about-title">Crafting Purposeful Digital Experiences</h1>
+                        <p class="profile__lead">Building modern, intuitive solutions grounded in clarity, technical
+                            excellence, and genuine human connection.</p>
+                        <a class="btn btn--primary" href="/assets/resume/Emanuel_Pantaleo_Resume.pdf"
+                            download="Emanuel Pantaleo resume.pdf">Download Resume <i class="uil uil-arrow-down"
+                                aria-hidden="true"></i><span class="sr-only"> (PDF)</span></a>
+                    </div>
                 </div>
-                <div class="section-body card-box">
+            </div>
+        </section>
+
+        <!-- Origin story -->
+        <section class="section" aria-labelledby="origin-title">
+            <div class="container">
+                <header class="section-header" data-reveal="fade-right">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-compass"></i></span>
+                    <h2 id="origin-title">My Origin Story</h2>
+                </header>
+                <div class="card prose" data-reveal="fade-up">
                     <p>My journey didn’t start with just writing code or designing screens—it started with a simple
                         observation: too many digital products feel cold, overly complex, and disconnected from the real
                         people using them. Early on, I noticed how small businesses, innovators, and everyday creators
@@ -110,187 +130,195 @@
                         dedicated myself to refining my craft—blending technical precision with human empathy—so that
                         every project I touch solves real-world problems while building lasting trust.</p>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Mission Statement -->
-            <section class="content-section mission-section">
-                <div class="mission-card">
-                    <i class="uil uil-bullseye mission-icon"></i>
-                    <h2>My Mission</h2>
-                    <p class="mission-text">"To empower businesses and visionaries by engineering intuitive,
-                        high-performance digital experiences that solve complex problems with elegant simplicity."</p>
+        <!-- Mission -->
+        <section class="section" aria-labelledby="mission-title">
+            <div class="container">
+                <div class="mission" data-reveal="zoom">
+                    <i class="uil uil-bullseye mission__icon" aria-hidden="true"></i>
+                    <h2 class="mission__title" id="mission-title">My Mission</h2>
+                    <blockquote class="mission__quote">"To empower businesses and visionaries by engineering intuitive,
+                        high-performance digital experiences that solve complex problems with elegant simplicity."
+                    </blockquote>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Skills Section -->
-            <section class="content-section skills-section">
-                <div class="section-header">
-                    <i class="uil uil-brackets-curly section-icon"></i>
-                    <h2>Skills &amp; Proficiencies</h2>
+        <!-- Skills -->
+        <section class="section" aria-labelledby="skills-title">
+            <div class="container">
+                <header class="section-header" data-reveal="fade-right">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-brackets-curly"></i></span>
+                    <h2 id="skills-title">Skills &amp; Proficiencies</h2>
+                </header>
+                <ul class="grid" data-reveal-stagger="80">
+                    <li class="card card--interactive skill-card" data-reveal="fade-up">
+                        <div class="skill-card__head">
+                            <span class="skill-card__name"><i class="uil uil-html5" aria-hidden="true"></i>HTML</span>
+                            <span class="skill-card__value">90%</span>
+                        </div>
+                        <div class="meter" role="meter" aria-label="HTML proficiency" aria-valuemin="0"
+                            aria-valuemax="100" aria-valuenow="90">
+                            <div class="meter__fill" style="--value: 90%"></div>
+                        </div>
+                    </li>
+                    <li class="card card--interactive skill-card" data-reveal="fade-up">
+                        <div class="skill-card__head">
+                            <span class="skill-card__name"><i class="uil uil-css3-simple"
+                                    aria-hidden="true"></i>CSS3</span>
+                            <span class="skill-card__value">60%</span>
+                        </div>
+                        <div class="meter" role="meter" aria-label="CSS3 proficiency" aria-valuemin="0"
+                            aria-valuemax="100" aria-valuenow="60">
+                            <div class="meter__fill" style="--value: 60%"></div>
+                        </div>
+                    </li>
+                    <li class="card card--interactive skill-card" data-reveal="fade-up">
+                        <div class="skill-card__head">
+                            <span class="skill-card__name"><i class="uil uil-processor" aria-hidden="true"></i>C++</span>
+                            <span class="skill-card__value">50%</span>
+                        </div>
+                        <div class="meter" role="meter" aria-label="C++ proficiency" aria-valuemin="0"
+                            aria-valuemax="100" aria-valuenow="50">
+                            <div class="meter__fill" style="--value: 50%"></div>
+                        </div>
+                    </li>
+                    <li class="card card--interactive skill-card" data-reveal="fade-up">
+                        <div class="skill-card__head">
+                            <span class="skill-card__name"><i class="uil uil-chart-bar"
+                                    aria-hidden="true"></i>Python</span>
+                            <span class="skill-card__value">50%</span>
+                        </div>
+                        <div class="meter" role="meter" aria-label="Python proficiency" aria-valuemin="0"
+                            aria-valuemax="100" aria-valuenow="50">
+                            <div class="meter__fill" style="--value: 50%"></div>
+                        </div>
+                    </li>
+                    <li class="card card--interactive skill-card" data-reveal="fade-up">
+                        <div class="skill-card__head">
+                            <span class="skill-card__name"><i class="uil uil-grid" aria-hidden="true"></i>Graphic
+                                Design</span>
+                            <span class="skill-card__value">90%</span>
+                        </div>
+                        <div class="meter" role="meter" aria-label="Graphic Design proficiency" aria-valuemin="0"
+                            aria-valuemax="100" aria-valuenow="90">
+                            <div class="meter__fill" style="--value: 90%"></div>
+                        </div>
+                    </li>
+                    <li class="card card--interactive skill-card" data-reveal="fade-up">
+                        <div class="skill-card__head">
+                            <span class="skill-card__name"><i class="uil uil-briefcase"
+                                    aria-hidden="true"></i>Branding</span>
+                            <span class="skill-card__value">70%</span>
+                        </div>
+                        <div class="meter" role="meter" aria-label="Branding proficiency" aria-valuemin="0"
+                            aria-valuemax="100" aria-valuenow="70">
+                            <div class="meter__fill" style="--value: 70%"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Core values -->
+        <section class="section" aria-labelledby="values-title">
+            <div class="container">
+                <header class="section-header" data-reveal="fade-right">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-heart-sign"></i></span>
+                    <h2 id="values-title">Core Values</h2>
+                </header>
+                <div class="grid" data-reveal-stagger="100">
+                    <article class="card card--interactive" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-award"></i></span>
+                        <h3 class="card__title">Uncompromising Quality</h3>
+                        <p class="card__text">I craft every line of code and design element with meticulous attention to
+                            detail to ensure lasting impact and scalability.</p>
+                    </article>
+                    <article class="card card--interactive" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-comments"></i></span>
+                        <h3 class="card__title">Transparent Collaboration</h3>
+                        <p class="card__text">Open, honest communication forms the foundation of every partnership,
+                            keeping you informed and empowered at every milestone.</p>
+                    </article>
+                    <article class="card card--interactive" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-user-check"></i></span>
+                        <h3 class="card__title">Human-Centered Focus</h3>
+                        <p class="card__text">Technology is only as good as the lives it improves, so I prioritize user
+                            needs and real-world utility above all else.</p>
+                    </article>
                 </div>
-                <div class="skills-grid">
-                    <div class="skill-card">
-                        <div class="skill-info">
-                            <div class="skill-title">
-                                <i class="uil uil-html5 skill-icon"></i>
-                                <span>HTML</span>
-                            </div>
-                            <span class="skill-percentage">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="progress" style="--width: 90%;"></div>
-                        </div>
-                    </div>
+            </div>
+        </section>
 
-                    <div class="skill-card">
-                        <div class="skill-info">
-                            <div class="skill-title">
-                                <i class="uil uil-css3-simple skill-icon"></i>
-                                <span>CSS3</span>
-                            </div>
-                            <span class="skill-percentage">60%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="progress" style="--width: 60%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <div class="skill-info">
-                            <div class="skill-title">
-                                <i class="uil uil-processor skill-icon"></i>
-                                <span>C++</span>
-                            </div>
-                            <span class="skill-percentage">50%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="progress" style="--width: 50%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <div class="skill-info">
-                            <div class="skill-title">
-                                <i class="uil uil-chart-bar skill-icon"></i>
-                                <span>Python</span>
-                            </div>
-                            <span class="skill-percentage">50%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="progress" style="--width: 50%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-info">
-                            <div class="skill-title">
-                                <i class="uil uil-grid skill-icon"></i>
-                                <span>Graphic Design</span>
-                            </div>
-                            <span class="skill-percentage">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="progress" style="--width: 90%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-info">
-                            <div class="skill-title">
-                                <i class="uil uil-briefcase skill-icon"></i>
-                                <span>Branding</span>
-                            </div>
-                            <span class="skill-percentage">70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="progress" style="--width: 70%;"></div>
-                        </div>
-                    </div>
+        <!-- What sets me apart -->
+        <section class="section" aria-labelledby="apart-title">
+            <div class="container">
+                <header class="section-header" data-reveal="fade-right">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-star"></i></span>
+                    <h2 id="apart-title">What Sets Me Apart</h2>
+                </header>
+                <div class="grid" data-reveal-stagger="100">
+                    <article class="card card--dashed" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-brackets-curly"></i></span>
+                        <h3 class="card__title">Bridge Between Vision &amp; Execution</h3>
+                        <p class="card__text">I seamlessly connect aesthetic design with robust technical development,
+                            ensuring no detail gets lost between strategy and launch.</p>
+                    </article>
+                    <article class="card card--dashed" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-shield-check"></i></span>
+                        <h3 class="card__title">Genuine Ownership &amp; Integrity</h3>
+                        <p class="card__text">I don't just complete tasks; I treat your project with the care and
+                            dedication of a true partner invested in your long-term success.</p>
+                    </article>
+                    <article class="card card--dashed" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-lightbulb-alt"></i></span>
+                        <h3 class="card__title">Jargon-Free Clarity</h3>
+                        <p class="card__text">I translate complex technical choices into clear, plain-language insights
+                            so you always feel confident and in control of your project.</p>
+                    </article>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Core Values -->
-            <section class="content-section values-section">
-                <div class="section-header">
-                    <i class="uil uil-heart-sign section-icon"></i>
-                    <h2>Core Values</h2>
-                </div>
-                <div class="values-grid">
-                    <div class="value-card">
-                        <div class="value-icon"><i class="uil uil-award"></i></div>
-                        <h3>Uncompromising Quality</h3>
-                        <p>I craft every line of code and design element with meticulous attention to detail to ensure
-                            lasting impact and scalability.</p>
-                    </div>
-
-                    <div class="value-card">
-                        <div class="value-icon"><i class="uil uil-comments"></i></div>
-                        <h3>Transparent Collaboration</h3>
-                        <p>Open, honest communication forms the foundation of every partnership, keeping you informed
-                            and empowered at every milestone.</p>
-                    </div>
-
-                    <div class="value-card">
-                        <div class="value-icon"><i class="uil uil-user-check"></i></div>
-                        <h3>Human-Centered Focus</h3>
-                        <p>Technology is only as good as the lives it improves, so I prioritize user needs and
-                            real-world utility above all else.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- What Makes Me Different -->
-            <section class="content-section differentiator-section">
-                <div class="section-header">
-                    <i class="uil uil-star section-icon"></i>
-                    <h2>What Sets Me Apart</h2>
-                </div>
-                <div class="differentiator-grid">
-                    <div class="diff-card">
-                        <i class="uil uil-brackets-curly diff-icon"></i>
-                        <h3>Bridge Between Vision &amp; Execution</h3>
-                        <p>I seamlessly connect aesthetic design with robust technical development, ensuring no detail
-                            gets lost between strategy and launch.</p>
-                    </div>
-                    <div class="diff-card">
-                        <i class="uil uil-shield-check diff-icon"></i>
-                        <h3>Genuine Ownership &amp; Integrity</h3>
-                        <p>I don't just complete tasks; I treat your project with the care and dedication of a true
-                            partner invested in your long-term success.</p>
-                    </div>
-                    <div class="diff-card">
-                        <i class="uil uil-lightbulb-alt diff-icon"></i>
-                        <h3>Jargon-Free Clarity</h3>
-                        <p>I translate complex technical choices into clear, plain-language insights so you always feel
-                            confident and in control of your project.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Closing Confidence / CTA -->
-            <section class="content-section cta-section">
-                <div class="cta-card">
-                    <h2>Let’s Build Something Great Together</h2>
-                    <p>Taking on a new digital project is an investment of your time, trust, and vision—and I take that
-                        responsibility seriously. When you work with me, you’re not getting a distant vendor; you’re
-                        gaining a dedicated partner committed to bringing your goals to life with honesty,
-                        craftsmanship, and momentum.</p>
-                    <div class="cta-actions">
-                        <a href="/pages/contact.html" class="btn btn-primary">Start a Conversation <i
-                                class="uil uil-arrow-right"></i></a>
-                        <a href="/pages/work.html" class="btn btn-secondary">Explore My Work</a>
+        <!-- CTA -->
+        <section class="section" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta" data-reveal="zoom">
+                    <h2 id="cta-title">Let’s Build Something Great Together</h2>
+                    <p class="cta__text">Taking on a new digital project is an investment of your time, trust, and
+                        vision—and I take that responsibility seriously. When you work with me, you’re not getting a
+                        distant vendor; you’re gaining a dedicated partner committed to bringing your goals to life with
+                        honesty, craftsmanship, and momentum.</p>
+                    <div class="actions">
+                        <a href="/pages/contact.html" class="btn btn--primary">Start a Conversation <i
+                                class="uil uil-arrow-right" aria-hidden="true"></i></a>
+                        <a href="/pages/work.html" class="btn btn--secondary">Explore My Work</a>
                     </div>
                 </div>
-            </section>
-        </main>
+            </div>
+        </section>
+    </main>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>Made by <a href="#" class="footer-link">Emanuel Pantaleo
-                    <span class="tooltip-box">
-                        Thanks for view my portfolio
-                    </span>
-                </a></p>
-        </footer>
-    </div>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>Made by <a class="footer-credit" href="/pages/about.html">Emanuel Pantaleo<span
+                        class="footer-credit__tooltip" aria-hidden="true">Thanks for viewing my portfolio</span></a></p>
+            <nav aria-label="Footer">
+                <ul class="site-footer__nav">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about.html">About</a></li>
+                    <li><a href="/pages/work.html">Work</a></li>
+                    <li><a href="/pages/gallary.html">Gallery</a></li>
+                    <li><a href="/pages/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <button class="scroll-top" type="button" data-scroll-top aria-label="Back to top"><i class="uil uil-arrow-up"
+            aria-hidden="true"></i></button>
 </body>
 
 </html>
