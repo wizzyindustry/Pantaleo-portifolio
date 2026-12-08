@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Emanuel Pantaleo</title>
+    <meta name="description" content="The page you were looking for could not be found.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a1a36">
+
+
+    <link rel="icon" href="/assets/icons/panta%20logo-07.png" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/icons/panta%20logo-07.png">
+
+    <script>document.documentElement.classList.add("js");</script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T45WWDJSTZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-T45WWDJSTZ');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/core.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/network.js" defer></script>
+    <script src="/js/nav.js" defer></script>
+    <script src="/js/scroll.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="loader" data-loader role="status">
+        <div class="loader__grid" aria-hidden="true">
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+        </div>
+        <span class="sr-only">Loading…</span>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="/" aria-label="Emanuel Pantaleo, home">
+                <img class="brand__logo" src="/assets/icons/panta%20logo-07.png" alt="" width="40" height="40">
+                <span class="brand__name">Emanuel Pantaleo</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bar" aria-hidden="true"></span>
+                <span class="sr-only">Open menu</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/pages/about.html">About</a></li>
+                    <li><a class="site-nav__link" href="/pages/work.html">Work</a></li>
+                    <li><a class="site-nav__link" href="/pages/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main" id="main" tabindex="-1">
+        <section class="error-page" aria-labelledby="error-title">
+            <div class="container container--narrow">
+                <div class="page-hero__inner">
+                    <p class="error-page__code" aria-hidden="true">404</p>
+                    <h1 id="error-title">Page not found</h1>
+                    <p class="page-hero__lead">Sorry, the page you were looking for doesn’t exist or has moved. Let’s
+                        get you back on track.</p>
+                    <div class="actions">
+                        <a href="/" class="btn btn--primary"><i class="uil uil-estate" aria-hidden="true"></i> Back to
+                            Home</a>
+                        <a href="/pages/work.html" class="btn btn--secondary">View My Work</a>
+                        <a href="/pages/contact.html" class="btn btn--ghost">Contact Me <i class="uil uil-arrow-right"
+                                aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>Made by <a class="footer-credit" href="/pages/about.html">Emanuel Pantaleo<span
+                        class="footer-credit__tooltip" aria-hidden="true">Thanks for viewing my portfolio</span></a></p>
+            <nav aria-label="Footer">
+                <ul class="site-footer__nav">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about.html">About</a></li>
+                    <li><a href="/pages/work.html">Work</a></li>
+                    <li><a href="/pages/gallary.html">Gallery</a></li>
+                    <li><a href="/pages/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <button class="scroll-top" type="button" data-scroll-top aria-label="Back to top"><i class="uil uil-arrow-up"
+            aria-hidden="true"></i></button>
+</body>
+
+</html>
