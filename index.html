@@ -42,6 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin>
+    <link rel="preconnect" href="https://i.pinimg.com">
     <link rel="preconnect" href="https://api.github.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
@@ -55,6 +56,7 @@
     <script src="/js/scroll.js" defer></script>
     <script src="/js/reveal.js" defer></script>
     <script src="/js/media.js" defer></script>
+    <script src="/js/pinterest.js" defer></script>
     <script src="/js/github.js" defer></script>
 </head>
 
@@ -463,6 +465,30 @@
                 <div class="actions mt-8" data-reveal="fade-up">
                     <a href="/pages/gallary.html" class="btn btn--secondary">View Gallery <i class="uil uil-arrow-right"
                             aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5b. Latest Pinterest pins (filled by js/pinterest.js from /api/pins) -->
+        <section class="section" id="pinterest" aria-labelledby="pinterest-title">
+            <div class="container">
+                <header class="section-header section-header--center" data-reveal="fade-up">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-bookmark"></i></span>
+                    <h2 id="pinterest-title">Latest on Pinterest</h2>
+                    <p class="section-header__subtitle">Fresh posters and designs, straight from my Pinterest.</p>
+                </header>
+
+                <div data-pinterest data-limit="8" data-profile="https://www.pinterest.com/panta_wizzy/"
+                    data-reveal="fade-up">
+                    <div class="pin-grid" data-pins-grid></div>
+                    <div class="sr-only pins__status" data-pins-status role="status"></div>
+                    <div class="actions mt-6">
+                        <a href="/pages/gallary.html#pinterest" class="btn btn--primary">See more <i
+                                class="uil uil-arrow-right" aria-hidden="true"></i></a>
+                        <a href="https://www.pinterest.com/panta_wizzy/" target="_blank" rel="noopener noreferrer"
+                            class="btn btn--secondary"><i class="uil uil-bookmark" aria-hidden="true"></i> Follow on
+                            Pinterest<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
                 </div>
             </div>
         </section>

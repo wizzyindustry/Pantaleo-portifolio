@@ -39,6 +39,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin>
+    <link rel="preconnect" href="https://i.pinimg.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
     <link rel="stylesheet" href="/css/tokens.css">
@@ -51,6 +52,7 @@
     <script src="/js/scroll.js" defer></script>
     <script src="/js/reveal.js" defer></script>
     <script src="/js/media.js" defer></script>
+    <script src="/js/pinterest.js" defer></script>
     <script src="/js/gallery.js" defer></script>
 </head>
 
@@ -104,6 +106,7 @@
                         <a href="#graphics" class="filter-btn" data-filter="graphics">Graphics</a>
                         <a href="#poster" class="filter-btn" data-filter="poster">Posters</a>
                         <a href="#logo" class="filter-btn" data-filter="logo">Logos</a>
+                        <a href="#pinterest" class="filter-btn" data-filter="pinterest">Pinterest</a>
                     </nav>
                     <p class="sr-only" id="gallery-status" role="status" aria-live="polite"></p>
                 </div>
@@ -241,6 +244,21 @@
                         <figure class="gallery-item gallery-item--contain" data-reveal="zoom"><img
                                 src="/assets/images/primary%20logo.png" width="824" height="824" alt="Primary logo design"
                                 loading="lazy" decoding="async"></figure>
+                    </div>
+                </section>
+
+                <!-- Pinterest (filled by js/pinterest.js from /api/pins) -->
+                <section class="gallery-section" id="pinterest" data-category="pinterest"
+                    aria-labelledby="pinterest-title">
+                    <h2 class="gallery-section__title" id="pinterest-title">From my Pinterest</h2>
+                    <div data-pinterest data-profile="https://www.pinterest.com/panta_wizzy/">
+                        <div class="pin-grid pin-grid--wide" data-pins-grid></div>
+                        <div class="sr-only pins__status" data-pins-status role="status"></div>
+                        <div class="actions mt-6">
+                            <a href="https://www.pinterest.com/panta_wizzy/" target="_blank" rel="noopener noreferrer"
+                                class="btn btn--secondary"><i class="uil uil-bookmark" aria-hidden="true"></i> View my
+                                Pinterest<span class="sr-only"> (opens in a new tab)</span></a>
+                        </div>
                     </div>
                 </section>
 
