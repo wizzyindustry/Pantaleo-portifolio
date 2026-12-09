@@ -1032,7 +1032,8 @@ ol[class] {
     color: var(--color-accent);
 }
 
-.repos__status {
+.repos__status,
+.pins__status {
     margin-top: var(--space-6);
 }
 
@@ -1055,6 +1056,127 @@ ol[class] {
 @media (prefers-reduced-motion: no-preference) {
     .skeleton {
         animation: shimmer 1.4s linear infinite;
+    }
+}
+
+/* ---- Pinterest masonry (built by js/pinterest.js) ---------------------- */
+/* CSS columns keep every pin at its own ratio: no cropping, no fixed heights */
+.pin-grid {
+    columns: 2;
+    column-gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+    .pin-grid { columns: 3; }
+}
+
+@media (min-width: 1024px) {
+    .pin-grid { columns: 4; column-gap: var(--space-5); }
+}
+
+@media (min-width: 1280px) {
+    .pin-grid--wide { columns: 5; }
+}
+
+.pin {
+    position: relative;
+    margin: 0 0 var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-3);
+    overflow: hidden;
+    break-inside: avoid;
+}
+
+@media (min-width: 1024px) {
+    .pin { margin-bottom: var(--space-5); }
+}
+
+.pin img {
+    display: block;
+    width: 100%;
+    height: auto; /* the pin's own ratio, from its width/height attributes */
+}
+
+.pin--skeleton {
+    aspect-ratio: var(--pin-ratio, 4 / 5);
+}
+
+.pin.img-fallback {
+    aspect-ratio: 4 / 5;
+}
+
+/* dark fade behind the button so it reads on light pins */
+.pin::before {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 35%;
+    background: linear-gradient(to top, rgba(6, 15, 34, 0.75), transparent);
+    content: "";
+    pointer-events: none;
+}
+
+.pin--skeleton::before {
+    display: none;
+}
+
+/* compact pill in the corner so it covers as little of the design as possible */
+.pin__view {
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    z-index: 2;
+    gap: var(--space-1);
+    min-height: 34px;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--fs-caption);
+}
+
+/* Large screens with a mouse: the button appears on hover (or keyboard focus).
+   Small and touch screens keep it visible, since they can't hover. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    .pin::before,
+    .pin__view {
+        opacity: 0;
+        transition: opacity var(--dur-base) var(--ease-standard),
+            transform var(--dur-base) var(--ease-out);
+    }
+
+    .pin__view {
+        right: auto;
+        bottom: var(--space-3);
+        left: 50%;
+        min-height: 40px;
+        padding: var(--space-2) var(--space-4);
+        font-size: var(--fs-small);
+        transform: translate(-50%, 8px);
+    }
+
+    .pin:hover::before,
+    .pin:focus-within::before,
+    .pin:hover .pin__view,
+    .pin:focus-within .pin__view {
+        opacity: 1;
+    }
+
+    .pin:hover .pin__view,
+    .pin:focus-within .pin__view {
+        transform: translate(-50%, 0);
+    }
+
+    .pin img {
+        transition: transform var(--dur-slow) var(--ease-out);
+    }
+
+    .pin:hover img {
+        transform: scale(1.04);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pin:hover img {
+        transform: none;
     }
 }
 

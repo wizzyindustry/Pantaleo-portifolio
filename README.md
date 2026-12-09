@@ -74,6 +74,8 @@ portifolio/
 │   ├── whatsapp.html       # WhatsApp redirect page
 │   └── survey.html         # Client feedback survey (Swahili)
 ├── admin/                  # Admin dashboard & settings (demo)
+├── netlify/functions/
+│   └── pins.mjs            # Reads the Pinterest feed for /api/pins (runs on Netlify only)
 ├── assets/
 │   ├── icons/              # Brand icons & logo variations
 │   ├── images/             # Showcase artwork, project mockups & profile imagery
@@ -93,6 +95,7 @@ portifolio/
 │   ├── media.js            # Fallback for images that fail to load
 │   ├── gallery.js          # Gallery filters
 │   ├── github.js           # Live GitHub projects (home & work pages)
+│   ├── pinterest.js        # Pinterest pins masonry (home & gallery pages)
 │   ├── contact.js          # Contact form: validation, WhatsApp & email
 │   ├── qrcode.js           # QR code generator
 │   ├── whatsapp.js         # WhatsApp redirect
@@ -116,6 +119,8 @@ To explore this portfolio on your local machine:
 2. **Open the project:**
    * Double-click `index.html` in your file explorer to open it directly in any modern browser, or
    * Use VS Code with the **Live Server** extension: right-click `index.html` and choose **"Open with Live Server"**.
+
+3. **Pinterest pins locally:** the pins come from a Netlify Function (`/api/pins`), which only runs on Netlify. With a plain local server the Pinterest sections show a "Try again" message; everything else works. To run the function locally too, use the [Netlify CLI](https://docs.netlify.com/cli/get-started/): `netlify dev`.
 
 ---
 

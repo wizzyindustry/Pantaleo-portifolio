@@ -1,13 +1,13 @@
 /**
  * media.js — image fallback.
- * If a gallery, project or tool image fails to load, its frame gets the
+ * If a gallery, project, tool or Pinterest image fails to load, its frame gets the
  * .img-fallback class, which hides the broken image and shows a neutral
  * placeholder instead of the browser's broken-image icon.
  */
 (function () {
     "use strict";
 
-    const FRAMES = ".gallery-item, .project-card__media, .tool-card";
+    const FRAMES = ".gallery-item, .project-card__media, .tool-card, .pin";
 
     /** @param {HTMLImageElement} img */
     function markBroken(img) {
