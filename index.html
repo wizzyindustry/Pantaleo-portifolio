@@ -2,6 +2,33 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emanuel Pantaleo | Home</title>
+    <meta name="description"
+        content="Emanuel Pantaleo - Creative Designer & Web Developer offering Brand Logos, Poster Design, Custom Websites, and Tech Setups.">
+    <meta name="google-site-verification" content="9YJyQ1XTw_a3k9KIdV8qBuEGfE4kiVlLpHru206mN8c" />
+    <link rel="canonical" href="https://pantaleo-protifolio.netlify.app/">
+    <meta name="theme-color" content="#0a1a36">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Emanuel Pantaleo">
+    <meta property="og:title" content="Emanuel Pantaleo | Creative Designer & Web Developer">
+    <meta property="og:description"
+        content="Brand logos, poster design, custom websites and tech setups by Emanuel Pantaleo.">
+    <meta property="og:url" content="https://pantaleo-protifolio.netlify.app/">
+    <meta property="og:image" content="https://pantaleo-protifolio.netlify.app/assets/icons/panta%20logo-01.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Emanuel Pantaleo | Creative Designer & Web Developer">
+    <meta name="twitter:description"
+        content="Brand logos, poster design, custom websites and tech setups by Emanuel Pantaleo.">
+    <meta name="twitter:image" content="https://pantaleo-protifolio.netlify.app/assets/icons/panta%20logo-01.jpg">
+
+    <link rel="icon" href="/assets/icons/panta%20logo-07.png" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/icons/panta%20logo-07.png">
+
+    <script>document.documentElement.classList.add("js");</script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T45WWDJSTZ"></script>
     <script>
@@ -12,549 +39,552 @@
         gtag('config', 'G-T45WWDJSTZ');
     </script>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Emanuel Pantaleo - Creative Designer & Web Developer offering Brand Logos, Poster Design, Custom Websites, and Tech Setups.">
-    <meta name="google-site-verification" content="9YJyQ1XTw_a3k9KIdV8qBuEGfE4kiVlLpHru206mN8c" />
-    <title>Emanuel Pantaleo | Home</title>
-    <link rel="stylesheet" href="/css/style.css" type="text/css">
-    <link rel="icon" href="/assets/icons/panta logo-07.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/core.css">
+    <link rel="stylesheet" href="/css/style.css">
 
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/network.js" defer></script>
+    <script src="/js/nav.js" defer></script>
+    <script src="/js/scroll.js" defer></script>
+    <script src="/js/reveal.js" defer></script>
+    <script src="/js/media.js" defer></script>
 </head>
 
 <body>
-    <!---scroll bar ----->
-    <div class="bar">
-        <div class="scroll-bar"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="loader" data-loader role="status">
+        <div class="loader__grid" aria-hidden="true">
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+            <span class="loader__square"></span><span class="loader__square"></span><span class="loader__square"></span>
+        </div>
+        <span class="sr-only">Loading…</span>
     </div>
 
-    <div class="intro-loader">
-        <h1 class="name">HOME/</h1>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar"></div>
     </div>
 
-    <!-----scroll up button ------>
-    <button id="scrollup" title="Go to up">Up</button>
-
-
-    <div class="app-container">
-        <!-- Header Navigation -->
-        <header class="top-bar">
-            <div class="logo">
-                <a href="/home.html"><img src="/assets/icons/panta logo-01.jpg" loading="lazy" alt="emanuel logo"></a>
-            </div>
-            <h1 class="logo-title"><a href="/home.html">Emanuel Pantaleo</a></h1>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="/home.html" class="active">Home</a></li>
-                    <li><a href="/pages/about.html">About</a></li>
-                    <li><a href="/pages/work.html">Work</a></li>
-                    <li><a href="/pages/contact.html">Contact</a></li>
-                    <!-- <button class="switch-btn" id="toggle">
-                        <i class="uil uil-moon"></i>toggle
-                    </button> -->
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="/" aria-label="Emanuel Pantaleo, home">
+                <img class="brand__logo" src="/assets/icons/panta%20logo-07.png" alt="" width="40" height="40">
+                <span class="brand__name">Emanuel Pantaleo</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bar" aria-hidden="true"></span>
+                <span class="sr-only">Open menu</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="/" aria-current="page">Home</a></li>
+                    <li><a class="site-nav__link" href="/pages/about.html">About</a></li>
+                    <li><a class="site-nav__link" href="/pages/work.html">Work</a></li>
+                    <li><a class="site-nav__link" href="/pages/contact.html">Contact</a></li>
                 </ul>
             </nav>
-        </header>
+        </div>
+    </header>
 
-        <!-- Main Content Area -->
-        <main class="home-page">
+    <main class="site-main" id="main" tabindex="-1">
 
-            <!-- 1. HERO SECTION -->
-            <section class="home-hero">
-                <div class="hero-content">
-                    <span class="badge"><i class="uil uil-sparkles"></i>
-                        <h4>Welcome to My Portfolio</h4>
-                    </span>
-                    <h2>Turning Bold Ideas Into Powerful Digital Reality</h2>
-                    <p class="hero-subtext">Hi, I'm Emanuel Pantaleo. I help businesses, creators, and individuals grow
+        <!-- 1. Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero__inner">
+                    <span class="badge"><i class="uil uil-sparkles" aria-hidden="true"></i><span
+                            class="badge__text">Welcome to My Portfolio</span></span>
+                    <h1 class="hero__title" id="hero-title">Turning Bold Ideas Into <span
+                            class="hero__title-accent">Powerful Digital Reality</span></h1>
+                    <p class="hero__lead">Hi, I'm Emanuel Pantaleo. I help businesses, creators, and individuals grow
                         with custom logo design, high-impact poster artwork, modern websites, and hassle-free tech
                         setups.</p>
-                    <div class="hero-cta-buttons">
-                        <a href="/pages/contact.html" class="btn btn-primary">Start Your Project <i
-                                class="uil uil-arrow-right"></i></a>
-                        <a href="/pages/work.html" class="btn btn-secondary">Explore Services &amp; Work</a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. TRUST SECTION -->
-            <section class="content-section trust-section">
-                <div class="section-header center-header">
-                    <i class="uil uil-shield-check section-icon"></i>
-                    <h2>Why Working With Me Is Simple &amp; Worry-Free</h2>
-                    <p class="section-subtext">No complex jargon, no hidden fees. Just honest craftsmanship and clear
-                        communication.</p>
-                </div>
-                <div class="trust-grid">
-                    <div class="trust-card">
-                        <div class="trust-icon"><i class="uil uil-comments-alt"></i></div>
-                        <h3>100% Transparent Communication</h3>
-                        <p>You will always know exactly what stage your project is in with regular updates and clear,
-                            plain-English progress reports.</p>
-                    </div>
-                    <div class="trust-card">
-                        <div class="trust-icon"><i class="uil uil-stopwatch"></i></div>
-                        <h3>On-Time Project Delivery</h3>
-                        <p>I respect your deadlines. Once we set a timeline, I deliver your completed assets or setup on
-                            time, every time.</p>
-                    </div>
-                    <div class="trust-card">
-                        <div class="trust-icon"><i class="uil uil-thumbs-up"></i></div>
-                        <h3>Satisfaction Guarantee</h3>
-                        <p>Your satisfaction matters most. We refine designs and code until your vision is fully
-                            realized and ready to launch.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. SOCIAL PROOF SECTION -->
-            <section class="content-section social-proof-section">
-                <div class="section-header center-header">
-                    <i class="uil uil-star section-icon"></i>
-                    <h2>Proven Results &amp; What Clients Say</h2>
-                </div>
-
-                <!-- Stats Bar -->
-                <div class="stats-bar">
-                    <div class="stat-item">
-                        <span class="stat-number">50+</span>
-                        <span class="stat-label">Projects Completed</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">On-Time Delivery</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">4 Services</span>
-                        <span class="stat-label">Design, Web &amp; Tech</span>
-                    </div>
-                </div>
-
-                <!-- Testimonials Grid -->
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <div class="stars"><i class="uil uil-star"></i><i class="uil uil-star"></i><i
-                                class="uil uil-star"></i><i class="uil uil-star"></i><i class="uil uil-star"></i></div>
-                        <p class="testimonial-text">"Emanuel redesigned our brand logo and developed our new business
-                            website. The process was super clear, friendly, and the results exceeded our expectations!"
-                        </p>
-                        <div class="testimonial-author">
-                            <strong>David M.</strong>
-                            <span>Small Business Owner</span>
-                        </div>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="stars"><i class="uil uil-star"></i><i class="uil uil-star"></i><i
-                                class="uil uil-star"></i><i class="uil uil-star"></i><i class="uil uil-star"></i></div>
-                        <p class="testimonial-text">"Needed an eye-catching poster for our event on tight notice.
-                            Emanuel delivered an incredible graphic layout in just two days. Highly recommended!"</p>
-                        <div class="testimonial-author">
-                            <strong>Sarah K.</strong>
-                            <span>Event Manager</span>
-                        </div>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="stars"><i class="uil uil-star"></i><i class="uil uil-star"></i><i
-                                class="uil uil-star"></i><i class="uil uil-star"></i><i class="uil uil-star"></i></div>
-                        <p class="testimonial-text">"I was struggling with game installations and software drivers for
-                            hours. Emanuel sorted out the tech setup in one session. Fast, polite, and effective."</p>
-                        <div class="testimonial-author">
-                            <strong>Alex R.</strong>
-                            <span>Content Creator</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!---------projects-------------------->
-            <section class="content-section services-section">
-                <div class="section-header center-header">
-                    <i class="uil uil-star section-icon"></i>
-                    <h2>Featured Projects &amp; Live Work</h2>
-                </div>
-
-                <div class="services-grid">
-                    <!-------project 1-------------->
-                    <div class="service-card">
-                        <div class="service-header">
-                            <div class="service-icon"><i class="uil uil-palette"></i></div>
-                            <h3>Tunza Waleti</h3>
-                        </div>
-
-                        <img class="serivce-img" src="/assets/images/tunza waleti image.png" alt="">
-
-                        <p class="service-description">Tunza Waleti is a financial discipline platform design to help
-                            Tazanians achieve their savings goals.Users can create a locked financial target, track
-                            progress in real-time, and prevent unnecessary withdrawals until the goal is reached.</p>
-
-                        <div class="service-details">
-                            <div class="detail-group">
-                                <h4><i class="uil uil-users-alt"></i> Ideal For</h4>
-                                <p>individuals, students, and small bussiness owners who want to bulid strong saving
-                                    habits and achieve financial goals like school fees, capital for bussiness, or
-                                    emergency funds.</p>
-                            </div>
-                            <div class="detail-group">
-                                <h4><i class="uil uil-check-circle"></i> Key Benefit</h4>
-                                <p>Gain full control over your speanding, build consistent saving discipline, and reach
-                                    your TZS 850,000+ financial targets faster with automated tracking and withdrawal
-                                    restrictions.</p>
-                            </div>
-                        </div>
-                        <div class="service-footer">
-                            <a href="http://tunzawaleti.infinityfree.me" target="_blank" class="btn btn-primary">View
-                                Project Now<i class="uil uil-arrow-right"></i></a>
-                        </div>
-                    </div>
-
-                    <!----project 2--------->
-                    <div class="service-card">
-                        <div class="service-header">
-                            <div class="service-icon"><i class="uil uil-palette"></i></div>
-                            <h3>QRCODE GENERATOR </h3>
-                        </div>
-
-                        <img class="serivce-img" src="/assets/images/qrcode image.png" alt="">
-
-                        <p class="service-description">Smart QR Generator is a fast, simple web tool that turns any
-                            link, text, or contact into a high-quality QR code in seconds.Just past your URL
-                            (exapmple.com) and click Generate QR code.No sign-up, instat download, and works on all
-                            devices.</p>
-
-                        <div class="service-details">
-                            <div class="detail-group">
-                                <h4><i class="uil uil-users-alt"></i> Ideal For</h4>
-                                <p>Content creators, small business, restaurants, event organizers, and marketers who
-                                    need to share links, menus, WhatsApp contacts, or payment info quickly and
-                                    professionally.</p>
-                            </div>
-                            <div class="detail-group">
-                                <h4><i class="uil uil-check-circle"></i> Key Benefit</h4>
-                                <p>Create clean, scannable QR codes instantly that help your customers access your
-                                    content faster, increase engagement, and nake your brand look morderna dn
-                                    tech-ready.</p>
-                            </div>
-                        </div>
-                        <div class="service-footer">
-                            <a href="/pages/qrcode.html" target="_blank" class="btn btn-primary">View Project Now <i
-                                    class="uil uil-arrow-right"></i></a>
-                        </div>
-                    </div>
-                    <!----project 3--------->
-                    <div class="service-card">
-                        <div class="service-header">
-                            <div class="service-icon"><i class="uil uil-palette"></i></div>
-                            <h3>League Hub</h3>
-                        </div>
-
-                        <img class="serivce-img" src="/assets/images/leaguehub image.png" alt="">
-
-                        <p class="service-description">League Hub is a mordern sports management platform that helps
-                            organizers create leagues, auto-generate fixtures, track live standings, and manage teams -
-                            all in one dashboard.</p>
-
-                        <div class="service-details">
-                            <div class="detail-group">
-                                <h4><i class="uil uil-users-alt"></i> Ideal For</h4>
-                                <p>Football communities, local tournmane organizers, schools, and sports clubs who want
-                                    to stop using messy spreadsheets.</p>
-                            </div>
-                            <div class="detail-group">
-                                <h4><i class="uil uil-check-circle"></i> Key Benefit</h4>
-                                <p>Save hours of manual work and run your league like a professional - with live updates
-                                    and a clean dashboard your players will love.</p>
-                            </div>
-                        </div>
-                        <div class="service-footer">
-                            <a href="https://leaguehub-league.netlify.app" target="_blank" class="btn btn-primary">View
-                                Project Now <i class="uil uil-arrow-right"></i></a>
-                        </div>
-                    </div>
-                    <!----project 3--------->
-                    <div class="service-card">
-                        <div class="service-header">
-                            <div class="service-icon"><i class="uil uil-palette"></i></div>
-                            <h3>Jarvis AI Voice Assistant</h3>
-                        </div>
-
-                        <img class="serivce-img" src="assets/images/jarvis-wallpaper.png" alt="Jarvis">
-
-                        <p class="service-description">Jarvis AI is a cutting-edge voice assistant that streamlines
-                            your
-                            daily tasks using AI-powered automation. From managing your schedule and answering questions
-                            to controlling smart devices and generating content, Jarvis handles it all with natural
-                            voice interaction dashboard.</p>
-
-                        <div class="service-details">
-                            <div class="detail-group">
-                                <h4><i class="uil uil-users-alt"></i> Ideal For</h4>
-                                <p>JARVIS is ideal for students, developers, creators, and busy professionals who work
-                                    on a computer every day. It is made for anyone who multitasks, does research,
-                                    writes, codes, or manages daily tasks and wants to work faster. It is also perfect
-                                    for small businesses that want to look modern and work smarter.</p>
-                            </div>
-                            <div class="detail-group">
-                                <h4><i class="uil uil-check-circle"></i> Key Benefit</h4>
-                                <p>The key benefit is hands-free productivity. You control your whole PC with just your
-                                    voice, so you do more in less time without typing and clicking all day. You stay
-                                    focused, save hours every week, and work like you have a personal assistant beside
-                                    you.</p>
-                            </div>
-                        </div>
-                        <div class="service-footer">
-                            <a href="https://github.com/wizzyindustry/jarvis/" target="_blank"
-                                class="btn btn-primary">View
-                                Project Now <i class="uil uil-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-
-            <!-----Graphics filter gallary ------>
-            <div class="gallary-body-container" id="graphics">
-                <div class="section-header center-header">
-                    <i class="uil uil-shield-check section-icon"></i>
-                    <!-- <i class="uil uil-star section-icon"></i>
-                    <h2>Featured Projects &amp; Live Work</h2> -->
-                    <h1>Graphics Projects</h1>
-                </div>
-
-                <div class="gallary-body">
-                    <div class="gallary-img">
-                        <img src="/assets/images/angle-application-window.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/edinas posters.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/welcome 1st year.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/welcome to cyber club poster.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/happy customer week.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/need graphic designer.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/nyerere day poster.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/witness flyer.png" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/3rd nov 2026@3x.jpg" loading="lazy" alt="">
-                    </div>
-                    <div class="gallary-img">
-                        <img src="/assets/images/4th nov 2026.png" loading="lazy" alt="">
+                    <div class="actions">
+                        <a href="/pages/contact.html" class="btn btn--primary">Start Your Project <i
+                                class="uil uil-arrow-right" aria-hidden="true"></i></a>
+                        <a href="/pages/work.html" class="btn btn--secondary">Explore Services &amp; Work</a>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!----Graphics end---->
-            <div class="section-header center-header">
-                <i class="uil uil-shield-check section-icon"></i>
-                <!-- <i class="uil uil-star section-icon"></i>
-                    <h2>Featured Projects &amp; Live Work</h2> -->
-                <h1>Tech Tools &amp; Languages</h1>
-            </div>
-            <div class="cards">
-                <div class="card">
-                    <img src="assets/images/ai 1 (1).png" loading="lazy" alt="">
-
-                    <i class="line top"></i>
-                    <i class="line right"></i>
-                    <i class="line bottom"></i>
-                    <i class="line left"></i>
-                </div>
-                <!-- <div class="card">
-                    <img src="assets/images/c++ 1 (1).png" alt="">
-
-                    <i class="line top"></i>
-                    <i class="line right"></i>
-                    <i class="line bottom"></i>
-                    <i class="line left"></i>
-                </div> -->
-                <div class="card">
-                    <img src="assets/images/html 1 (1).png" loading="lazy" alt="">
-
-                    <i class="line top"></i>
-                    <i class="line right"></i>
-                    <i class="line bottom"></i>
-                    <i class="line left"></i>
-                </div>
-                <div class="card">
-                    <img src="assets/images/css 1.png" loading="lazy" alt="">
-
-                    <i class="line top"></i>
-                    <i class="line right"></i>
-                    <i class="line bottom"></i>
-                    <i class="line left"></i>
-                </div>
-                <div class="card">
-                    <img src="assets/images/gif 1 (1).gif" loading="lazy" alt="">
-
-                    <i class="line top"></i>
-                    <i class="line right"></i>
-                    <i class="line bottom"></i>
-                    <i class="line left"></i>
-                </div>
-                <div class="card">
-                    <img src="assets/images/pyhon 1 (1).gif" loading="lazy" alt="">
-
-                    <i class="line top"></i>
-                    <i class="line right"></i>
-                    <i class="line bottom"></i>
-                    <i class="line left"></i>
-                </div>
-                <div class="card">
-                    <img src="assets/images/ps 1.jpg" loading="lazy" alt="">
-
-                    <i class="line top"></i>
-                    <i class="line right"></i>
-                    <i class="line bottom"></i>
-                    <i class="line left"></i>
+        <!-- 2. Trust -->
+        <section class="section" aria-labelledby="trust-title">
+            <div class="container">
+                <header class="section-header section-header--center" data-reveal="fade-up">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-shield-check"></i></span>
+                    <h2 id="trust-title">Why Working With Me Is Simple &amp; Worry-Free</h2>
+                    <p class="section-header__subtitle">No complex jargon, no hidden fees. Just honest craftsmanship and
+                        clear communication.</p>
+                </header>
+                <div class="grid" data-reveal-stagger="100">
+                    <article class="card card--interactive" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-comments-alt"></i></span>
+                        <h3 class="card__title">100% Transparent Communication</h3>
+                        <p class="card__text">You will always know exactly what stage your project is in with regular
+                            updates and clear, plain-English progress reports.</p>
+                    </article>
+                    <article class="card card--interactive" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-stopwatch"></i></span>
+                        <h3 class="card__title">On-Time Project Delivery</h3>
+                        <p class="card__text">I respect your deadlines. Once we set a timeline, I deliver your completed
+                            assets or setup on time, every time.</p>
+                    </article>
+                    <article class="card card--interactive" data-reveal="fade-up">
+                        <span class="card__icon" aria-hidden="true"><i class="uil uil-thumbs-up"></i></span>
+                        <h3 class="card__title">Satisfaction Guarantee</h3>
+                        <p class="card__text">Your satisfaction matters most. We refine designs and code until your
+                            vision is fully realized and ready to launch.</p>
+                    </article>
                 </div>
             </div>
+        </section>
 
-            <!-- 4. FAQ SECTION -->
-            <section class="content-section faq-section">
-                <div class="section-header center-header">
-                    <i class="uil uil-question-circle section-icon"></i>
-                    <h2>Frequently Asked Questions</h2>
-                    <p class="section-subtext">Have questions before starting? Here are answers to what clients ask most
-                        often.</p>
+        <!-- 3. Social proof -->
+        <section class="section" aria-labelledby="proof-title">
+            <div class="container">
+                <header class="section-header section-header--center" data-reveal="fade-up">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-star"></i></span>
+                    <h2 id="proof-title">Proven Results &amp; What Clients Say</h2>
+                </header>
+
+                <dl class="stats" data-reveal="zoom">
+                    <div class="stat">
+                        <dt class="stat__label">Projects Completed</dt>
+                        <dd class="stat__value">50+</dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="stat__label">On-Time Delivery</dt>
+                        <dd class="stat__value">100%</dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="stat__label">Design, Web &amp; Tech</dt>
+                        <dd class="stat__value">4 Services</dd>
+                    </div>
+                </dl>
+
+                <div class="grid" data-reveal-stagger="100">
+                    <figure class="card testimonial" data-reveal="fade-up">
+                        <div class="testimonial__stars" role="img" aria-label="5 out of 5 stars">
+                            <i class="uil uil-star"></i><i class="uil uil-star"></i><i class="uil uil-star"></i><i
+                                class="uil uil-star"></i><i class="uil uil-star"></i>
+                        </div>
+                        <blockquote class="testimonial__quote">
+                            <p>Emanuel redesigned our brand logo and developed our new business website. The process
+                                was super clear, friendly, and the results exceeded our expectations!</p>
+                        </blockquote>
+                        <figcaption class="testimonial__author">
+                            <span class="testimonial__name">David M.</span>
+                            <span class="testimonial__role">Small Business Owner</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="card testimonial" data-reveal="fade-up">
+                        <div class="testimonial__stars" role="img" aria-label="5 out of 5 stars">
+                            <i class="uil uil-star"></i><i class="uil uil-star"></i><i class="uil uil-star"></i><i
+                                class="uil uil-star"></i><i class="uil uil-star"></i>
+                        </div>
+                        <blockquote class="testimonial__quote">
+                            <p>Needed an eye-catching poster for our event on tight notice. Emanuel delivered an
+                                incredible graphic layout in just two days. Highly recommended!</p>
+                        </blockquote>
+                        <figcaption class="testimonial__author">
+                            <span class="testimonial__name">Sarah K.</span>
+                            <span class="testimonial__role">Event Manager</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="card testimonial" data-reveal="fade-up">
+                        <div class="testimonial__stars" role="img" aria-label="5 out of 5 stars">
+                            <i class="uil uil-star"></i><i class="uil uil-star"></i><i class="uil uil-star"></i><i
+                                class="uil uil-star"></i><i class="uil uil-star"></i>
+                        </div>
+                        <blockquote class="testimonial__quote">
+                            <p>I was struggling with game installations and software drivers for hours. Emanuel sorted
+                                out the tech setup in one session. Fast, polite, and effective.</p>
+                        </blockquote>
+                        <figcaption class="testimonial__author">
+                            <span class="testimonial__name">Alex R.</span>
+                            <span class="testimonial__role">Content Creator</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Featured projects -->
+        <section class="section" aria-labelledby="projects-title">
+            <div class="container">
+                <header class="section-header section-header--center" data-reveal="fade-up">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-star"></i></span>
+                    <h2 id="projects-title">Featured Projects &amp; Live Work</h2>
+                </header>
+
+                <div class="grid grid--wide grid--2" data-reveal-stagger="120">
+                    <!-- Project 1 -->
+                    <article class="card card--interactive project-card" data-reveal="fade-up">
+                        <div class="project-card__media">
+                            <img src="/assets/images/tunza%20waleti%20image.png" width="1857" height="1112"
+                                alt="Tunza Waleti savings platform dashboard" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-card__body">
+                            <div class="project-card__header">
+                                <span class="card__icon" aria-hidden="true"><i class="uil uil-palette"></i></span>
+                                <h3 class="project-card__title">Tunza Waleti</h3>
+                            </div>
+                            <p class="project-card__desc">Tunza Waleti is a financial discipline platform designed to
+                                help Tanzanians achieve their savings goals. Users can create a locked financial target,
+                                track progress in real-time, and prevent unnecessary withdrawals until the goal is
+                                reached.</p>
+                            <div class="project-card__details">
+                                <div>
+                                    <h4 class="detail__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Ideal
+                                        For</h4>
+                                    <p class="detail__text">Individuals, students, and small business owners who want to
+                                        build strong saving habits and achieve financial goals like school fees, capital
+                                        for business, or emergency funds.</p>
+                                </div>
+                                <div>
+                                    <h4 class="detail__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Key
+                                        Benefit</h4>
+                                    <p class="detail__text">Gain full control over your spending, build consistent saving
+                                        discipline, and reach your TZS 850,000+ financial targets faster with automated
+                                        tracking and withdrawal restrictions.</p>
+                                </div>
+                            </div>
+                            <div class="project-card__footer">
+                                <a href="https://tunzawaleti.infinityfree.me" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn--primary btn--block">View Project Now <i class="uil uil-arrow-right"
+                                        aria-hidden="true"></i><span class="sr-only"> (Tunza Waleti, opens in a new
+                                        tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="card card--interactive project-card" data-reveal="fade-up">
+                        <div class="project-card__media">
+                            <img src="/assets/images/qrcode%20image.png" width="950" height="758"
+                                alt="Smart QR Generator web tool interface" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-card__body">
+                            <div class="project-card__header">
+                                <span class="card__icon" aria-hidden="true"><i class="uil uil-qrcode-scan"></i></span>
+                                <h3 class="project-card__title">QR Code Generator</h3>
+                            </div>
+                            <p class="project-card__desc">Smart QR Generator is a fast, simple web tool that turns any
+                                link, text, or contact into a high-quality QR code in seconds. Just paste your URL
+                                (example.com) and click Generate QR code. No sign-up, instant download, and works on all
+                                devices.</p>
+                            <div class="project-card__details">
+                                <div>
+                                    <h4 class="detail__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Ideal
+                                        For</h4>
+                                    <p class="detail__text">Content creators, small business, restaurants, event
+                                        organizers, and marketers who need to share links, menus, WhatsApp contacts, or
+                                        payment info quickly and professionally.</p>
+                                </div>
+                                <div>
+                                    <h4 class="detail__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Key
+                                        Benefit</h4>
+                                    <p class="detail__text">Create clean, scannable QR codes instantly that help your
+                                        customers access your content faster, increase engagement, and make your brand
+                                        look modern and tech-ready.</p>
+                                </div>
+                            </div>
+                            <div class="project-card__footer">
+                                <a href="/pages/qrcode.html" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn--primary btn--block">View Project Now <i class="uil uil-arrow-right"
+                                        aria-hidden="true"></i><span class="sr-only"> (QR Code Generator, opens in a new
+                                        tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="card card--interactive project-card" data-reveal="fade-up">
+                        <div class="project-card__media">
+                            <img src="/assets/images/leaguehub%20image.png" width="1188" height="791"
+                                alt="League Hub sports management dashboard" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-card__body">
+                            <div class="project-card__header">
+                                <span class="card__icon" aria-hidden="true"><i class="uil uil-football"></i></span>
+                                <h3 class="project-card__title">League Hub</h3>
+                            </div>
+                            <p class="project-card__desc">League Hub is a modern sports management platform that helps
+                                organizers create leagues, auto-generate fixtures, track live standings, and manage
+                                teams - all in one dashboard.</p>
+                            <div class="project-card__details">
+                                <div>
+                                    <h4 class="detail__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Ideal
+                                        For</h4>
+                                    <p class="detail__text">Football communities, local tournament organizers, schools,
+                                        and sports clubs who want to stop using messy spreadsheets.</p>
+                                </div>
+                                <div>
+                                    <h4 class="detail__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Key
+                                        Benefit</h4>
+                                    <p class="detail__text">Save hours of manual work and run your league like a
+                                        professional - with live updates and a clean dashboard your players will love.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="project-card__footer">
+                                <a href="https://leaguehub-league.netlify.app" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn--primary btn--block">View Project Now <i class="uil uil-arrow-right"
+                                        aria-hidden="true"></i><span class="sr-only"> (League Hub, opens in a new
+                                        tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="card card--interactive project-card" data-reveal="fade-up">
+                        <div class="project-card__media">
+                            <img src="/assets/images/jarvis-wallpaper.png" width="1400" height="1050"
+                                alt="Jarvis AI Voice Assistant artwork" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-card__body">
+                            <div class="project-card__header">
+                                <span class="card__icon" aria-hidden="true"><i class="uil uil-microphone"></i></span>
+                                <h3 class="project-card__title">Jarvis AI Voice Assistant</h3>
+                            </div>
+                            <p class="project-card__desc">Jarvis AI is a cutting-edge voice assistant that streamlines
+                                your daily tasks using AI-powered automation. From managing your schedule and answering
+                                questions to controlling smart devices and generating content, Jarvis handles it all
+                                with natural voice interaction dashboard.</p>
+                            <div class="project-card__details">
+                                <div>
+                                    <h4 class="detail__title"><i class="uil uil-users-alt" aria-hidden="true"></i> Ideal
+                                        For</h4>
+                                    <p class="detail__text">JARVIS is ideal for students, developers, creators, and busy
+                                        professionals who work on a computer every day. It is made for anyone who
+                                        multitasks, does research, writes, codes, or manages daily tasks and wants to
+                                        work faster. It is also perfect for small businesses that want to look modern
+                                        and work smarter.</p>
+                                </div>
+                                <div>
+                                    <h4 class="detail__title"><i class="uil uil-check-circle" aria-hidden="true"></i> Key
+                                        Benefit</h4>
+                                    <p class="detail__text">The key benefit is hands-free productivity. You control your
+                                        whole PC with just your voice, so you do more in less time without typing and
+                                        clicking all day. You stay focused, save hours every week, and work like you
+                                        have a personal assistant beside you.</p>
+                                </div>
+                            </div>
+                            <div class="project-card__footer">
+                                <a href="https://github.com/wizzyindustry/jarvis/" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn--primary btn--block">View Project Now <i
+                                        class="uil uil-arrow-right" aria-hidden="true"></i><span class="sr-only"> (Jarvis
+                                        on GitHub, opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Graphics gallery -->
+        <section class="section" id="graphics" aria-labelledby="graphics-title">
+            <div class="container">
+                <header class="section-header section-header--center" data-reveal="fade-up">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-image-v"></i></span>
+                    <h2 id="graphics-title">Graphics Projects</h2>
+                </header>
+
+                <div class="gallery-grid" data-reveal-stagger="60">
+                    <figure class="gallery-item" data-reveal="zoom"><img
+                            src="/assets/images/angle-application-window.jpg" width="1080" height="1350"
+                            alt="University of Dodoma postgraduate application poster" loading="lazy"
+                            decoding="async"></figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/edinas%20posters.png"
+                            width="1080" height="1350" alt="Edina's promotional poster design" loading="lazy"
+                            decoding="async"></figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/welcome%201st%20year.jpg"
+                            width="1080" height="1350" alt="Welcome first-year students poster" loading="lazy"
+                            decoding="async"></figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img
+                            src="/assets/images/welcome%20to%20cyber%20club%20poster.png" width="4564" height="5640"
+                            alt="Welcome to Cyber Club poster" loading="lazy" decoding="async"></figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img
+                            src="/assets/images/happy%20customer%20week.jpg" width="4500" height="5655"
+                            alt="Happy Customer Week poster" loading="lazy" decoding="async"></figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img
+                            src="/assets/images/need%20graphic%20designer.jpg" width="1280" height="1920"
+                            alt="Graphic designer hiring poster" loading="lazy" decoding="async"></figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img
+                            src="/assets/images/nyerere%20day%20poster.jpg" width="1080" height="1350"
+                            alt="Nyerere Day commemorative poster" loading="lazy" decoding="async"></figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/witness%20flyer.png"
+                            width="2480" height="3508" alt="Witness event flyer" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/3rd%20nov%202026@3x.jpg"
+                            width="3240" height="4050" alt="Social media poster design, 3 November 2026"
+                            loading="lazy" decoding="async"></figure>
+                    <figure class="gallery-item" data-reveal="zoom"><img src="/assets/images/4th%20nov%202026.png"
+                            width="1080" height="1350" alt="Social media poster design, 4 November 2026"
+                            loading="lazy" decoding="async"></figure>
                 </div>
 
-                <div class="faq-list">
-                    <details class="faq-item">
-                        <summary><strong>How long does a typical project take?</strong> <i
-                                class="uil uil-angle-down faq-arrow"></i></summary>
-                        <p>Turnaround depends on the service. Logo and poster designs usually take 2 to 4 business days.
-                            Tech setup sessions are often completed within 24 hours. Full web design projects typically
-                            take 1 to 3 weeks based on project size.</p>
-                    </details>
+                <div class="actions mt-8" data-reveal="fade-up">
+                    <a href="/pages/gallary.html" class="btn btn--secondary">View Gallery <i class="uil uil-arrow-right"
+                            aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
 
-                    <details class="faq-item">
-                        <summary><strong>What if I need changes or revisions?</strong> <i
-                                class="uil uil-angle-down faq-arrow"></i></summary>
-                        <p>Every design and web project includes revision rounds. We review drafts together and adjust
-                            colors, fonts, or layouts until you are completely confident with the final result.</p>
-                    </details>
+        <!-- 6. Tech tools -->
+        <section class="section" aria-labelledby="tools-title">
+            <div class="container">
+                <header class="section-header section-header--center" data-reveal="fade-up">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-brackets-curly"></i></span>
+                    <h2 id="tools-title">Tech Tools &amp; Languages</h2>
+                </header>
+                <ul class="tool-grid" data-reveal-stagger="70">
+                    <li class="tool-card" data-reveal="fade-up">
+                        <img src="/assets/images/ai%201%20(1).png" width="256" height="256" alt="" loading="lazy"
+                            decoding="async">
+                        <p class="tool-card__name">Adobe Illustrator</p>
+                        <i class="tool-card__line tool-card__line--top"></i><i
+                            class="tool-card__line tool-card__line--right"></i><i
+                            class="tool-card__line tool-card__line--bottom"></i><i
+                            class="tool-card__line tool-card__line--left"></i>
+                    </li>
+                    <li class="tool-card" data-reveal="fade-up">
+                        <img src="/assets/images/html%201%20(1).png" width="256" height="256" alt="" loading="lazy"
+                            decoding="async">
+                        <p class="tool-card__name">HTML</p>
+                        <i class="tool-card__line tool-card__line--top"></i><i
+                            class="tool-card__line tool-card__line--right"></i><i
+                            class="tool-card__line tool-card__line--bottom"></i><i
+                            class="tool-card__line tool-card__line--left"></i>
+                    </li>
+                    <li class="tool-card" data-reveal="fade-up">
+                        <img src="/assets/images/css%201.png" width="1280" height="1280" alt="" loading="lazy"
+                            decoding="async">
+                        <p class="tool-card__name">CSS</p>
+                        <i class="tool-card__line tool-card__line--top"></i><i
+                            class="tool-card__line tool-card__line--right"></i><i
+                            class="tool-card__line tool-card__line--bottom"></i><i
+                            class="tool-card__line tool-card__line--left"></i>
+                    </li>
+                    <li class="tool-card" data-reveal="fade-up">
+                        <img src="/assets/images/gif%201%20(1).gif" width="450" height="450" alt="" loading="lazy"
+                            decoding="async">
+                        <p class="tool-card__name">JavaScript</p>
+                        <i class="tool-card__line tool-card__line--top"></i><i
+                            class="tool-card__line tool-card__line--right"></i><i
+                            class="tool-card__line tool-card__line--bottom"></i><i
+                            class="tool-card__line tool-card__line--left"></i>
+                    </li>
+                    <li class="tool-card" data-reveal="fade-up">
+                        <img src="/assets/images/pyhon%201%20(1).gif" width="450" height="450" alt="" loading="lazy"
+                            decoding="async">
+                        <p class="tool-card__name">Python</p>
+                        <i class="tool-card__line tool-card__line--top"></i><i
+                            class="tool-card__line tool-card__line--right"></i><i
+                            class="tool-card__line tool-card__line--bottom"></i><i
+                            class="tool-card__line tool-card__line--left"></i>
+                    </li>
+                    <li class="tool-card" data-reveal="fade-up">
+                        <img src="/assets/images/ps%201.jpg" width="256" height="256" alt="" loading="lazy"
+                            decoding="async">
+                        <p class="tool-card__name">Adobe Photoshop</p>
+                        <i class="tool-card__line tool-card__line--top"></i><i
+                            class="tool-card__line tool-card__line--right"></i><i
+                            class="tool-card__line tool-card__line--bottom"></i><i
+                            class="tool-card__line tool-card__line--left"></i>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-                    <details class="faq-item">
-                        <summary><strong>How do we get started working together?</strong> <i
-                                class="uil uil-angle-down faq-arrow"></i></summary>
-                        <p>It's easy! Simply click "Start Your Project", fill out the short contact form with your
-                            ideas, and I will reply within 24 hours with clear next steps and a free estimate.</p>
-                    </details>
+        <!-- 7. FAQ -->
+        <section class="section" aria-labelledby="faq-title">
+            <div class="container">
+                <header class="section-header section-header--center" data-reveal="fade-up">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-question-circle"></i></span>
+                    <h2 id="faq-title">Frequently Asked Questions</h2>
+                    <p class="section-header__subtitle">Have questions before starting? Here are answers to what clients
+                        ask most often.</p>
+                </header>
 
-                    <details class="faq-item">
-                        <summary><strong>What files will I receive upon project completion?</strong> <i
-                                class="uil uil-angle-down faq-arrow"></i></summary>
-                        <p>For design work, you will receive full high-resolution print files (PDF, EPS) and digital
-                            assets (PNG, SVG). For web projects, you get full ownership of your clean code and live
-                            website files.</p>
+                <div class="faq" data-reveal-stagger="80">
+                    <details class="faq__item" data-reveal="fade-up">
+                        <summary class="faq__question">How long does a typical project take? <i
+                                class="uil uil-angle-down faq__icon" aria-hidden="true"></i></summary>
+                        <p class="faq__answer">Turnaround depends on the service. Logo and poster designs usually take 2
+                            to 4 business days. Tech setup sessions are often completed within 24 hours. Full web design
+                            projects typically take 1 to 3 weeks based on project size.</p>
+                    </details>
+                    <details class="faq__item" data-reveal="fade-up">
+                        <summary class="faq__question">What if I need changes or revisions? <i
+                                class="uil uil-angle-down faq__icon" aria-hidden="true"></i></summary>
+                        <p class="faq__answer">Every design and web project includes revision rounds. We review drafts
+                            together and adjust colors, fonts, or layouts until you are completely confident with the
+                            final result.</p>
+                    </details>
+                    <details class="faq__item" data-reveal="fade-up">
+                        <summary class="faq__question">How do we get started working together? <i
+                                class="uil uil-angle-down faq__icon" aria-hidden="true"></i></summary>
+                        <p class="faq__answer">It's easy! Simply click "Start Your Project", fill out the short contact
+                            form with your ideas, and I will reply within 24 hours with clear next steps and a free
+                            estimate.</p>
+                    </details>
+                    <details class="faq__item" data-reveal="fade-up">
+                        <summary class="faq__question">What files will I receive upon project completion? <i
+                                class="uil uil-angle-down faq__icon" aria-hidden="true"></i></summary>
+                        <p class="faq__answer">For design work, you will receive full high-resolution print files (PDF,
+                            EPS) and digital assets (PNG, SVG). For web projects, you get full ownership of your clean
+                            code and live website files.</p>
                     </details>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- 5. FINAL CALL TO ACTION SECTION -->
-            <section class="content-section cta-section">
-                <div class="cta-card">
-                    <h2>Ready to Bring Your Idea to Life?</h2>
-                    <p>Whether you need a new logo, an event poster, a custom website, or tech installation support, I’m
-                        here to make it happen smoothly and professionally.</p>
-                    <div class="cta-actions">
-                        <a href="/pages/contact.html" class="btn btn-primary">Get Your Free Quote <i
-                                class="uil uil-arrow-right"></i></a>
-                        <a href="/pages/about.html" class="btn btn-secondary">Learn More About Emanuel</a>
+        <!-- 8. Final CTA -->
+        <section class="section" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta" data-reveal="zoom">
+                    <h2 id="cta-title">Ready to Bring Your Idea to Life?</h2>
+                    <p class="cta__text">Whether you need a new logo, an event poster, a custom website, or tech
+                        installation support, I’m here to make it happen smoothly and professionally.</p>
+                    <div class="actions">
+                        <a href="/pages/contact.html" class="btn btn--primary">Get Your Free Quote <i
+                                class="uil uil-arrow-right" aria-hidden="true"></i></a>
+                        <a href="/pages/about.html" class="btn btn--secondary">Learn More About Emanuel</a>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
+    </main>
 
-        </main>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>Made by <a class="footer-credit" href="/pages/about.html">Emanuel Pantaleo<span
+                        class="footer-credit__tooltip" aria-hidden="true">Thanks for viewing my portfolio</span></a></p>
+            <nav aria-label="Footer">
+                <ul class="site-footer__nav">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about.html">About</a></li>
+                    <li><a href="/pages/work.html">Work</a></li>
+                    <li><a href="/pages/gallary.html">Gallery</a></li>
+                    <li><a href="/pages/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>Made by <a href="#" class="footer-link">Emanuel Pantaleo
-                    <span class="tooltip-box">
-                        Thanks for view my portfolio
-                    </span>
-                </a></p>
-        </footer>
-    </div>
-
-
-    <script>
-        //button toggle action
-        // const btn = document.getElementById("toggle");
-
-        // if (localStorage.getItem("them") === "dark") {
-        //     document.body.classList.add("dark");
-        //     btn.firstElementChild.classList.replace("uil-moon", "uil-sun");
-        // } else {
-        //     btn.firstElementChild.classList.replace("uil-sun", "uil-moon");
-        // }
-
-        // btn.onclick = () => {
-        //     document.body.classList.toggle("dark");
-        //     if (document.body.classList.contains("dark")) {
-        //         localStorage.setItem("them", "dark");
-        //         btn.firstElementChild.classList.replace("uil-moon", "uil-sun");
-        //     } else {
-        //         localStorage.setItem("them", "light");
-        //         btn.firstElementChild.classList.replace("uil-sun", "uil-moon");
-        //     }
-        // };
-
-        //loading page animation
-        // window.addEventListener("load", () => {
-
-        //     const name = document.querySelector(".name");
-        //     const intro = document.querySelector(".intro-loader");
-
-        //     setTimeout(() => {
-        //         name.style.opacity = "1";
-        //         name.style.transform = "translateY(0)";
-        //     }, 300);
-
-        //     setTimeout(() => {
-        //         intro.style.top = "-100%";
-        //     }, 2000);
-
-        // });
-    </script>
-
-    <!-----scroll up button script----->
-    <script>
-        const scrollup = document.getElementById("scrollup");
-
-        //show the button when scrolling down 100px
-        window.addEventListener("scroll", () => {
-            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-                scrollup.style.display = "block";
-            } else {
-                scrollup.style.display = "none";
-            }
-        });
-
-        //scroll to top smothly
-        scrollup.addEventListener("click", () => {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        });
-    </script>
-    <script src="/js/loader.js"></script>
+    <button class="scroll-top" type="button" data-scroll-top aria-label="Back to top"><i class="uil uil-arrow-up"
+            aria-hidden="true"></i></button>
 </body>
 
 </html>

@@ -1,0 +1,293 @@
+/* ==========================================================================
+   CORE — shared by every page (main site, tool pages, 404, admin).
+   Depends on tokens.css. Contains no element resets so it can sit next to
+   any page stylesheet.
+     1. Accessibility helpers
+     2. Square-grid loader
+     3. Offline / network screen
+     4. Toast
+     5. Reduced motion
+   ========================================================================== */
+
+/* 1. Accessibility helpers ------------------------------------------------ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: calc(var(--z-loader) + 1);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* 2. Square-grid loader --------------------------------------------------- */
+.loader {
+    display: none; /* only shown when JS is running (html.js) */
+}
+
+.js .loader {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-loader);
+    display: grid;
+    place-items: center;
+    background: var(--color-bg);
+    transition: opacity var(--dur-slow) var(--ease-standard),
+        visibility 0s linear var(--dur-slow);
+    /* CSS failsafe: even if loader.js never runs, the overlay goes away at 4s */
+    animation: loader-failsafe 0s linear 4s forwards;
+}
+
+.js .loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 14px);
+    gap: 6px;
+}
+
+.loader__square {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--color-accent);
+    opacity: 0.25;
+    transform: scale(0.55);
+    animation: loader-wave 1.2s var(--ease-in-out) infinite;
+    /* --i = diagonal index (row + column): gives a diagonal wave */
+    animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+.loader__square:nth-child(1) { --i: 0; }
+.loader__square:nth-child(2),
+.loader__square:nth-child(4) { --i: 1; }
+.loader__square:nth-child(3),
+.loader__square:nth-child(5),
+.loader__square:nth-child(7) { --i: 2; }
+.loader__square:nth-child(6),
+.loader__square:nth-child(8) { --i: 3; }
+.loader__square:nth-child(9) { --i: 4; }
+
+.loader__square:nth-child(even) {
+    background: var(--blue-400);
+}
+
+@keyframes loader-wave {
+    0%, 70%, 100% {
+        opacity: 0.25;
+        transform: scale(0.55);
+    }
+
+    35% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes loader-failsafe {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* 3. Offline / network screen -------------------------------------------- */
+.network {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    background: var(--color-overlay);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-family: var(--font-sans);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur-base) var(--ease-standard),
+        visibility 0s linear var(--dur-base);
+}
+
+.network.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.network__card {
+    width: min(100%, 420px);
+    padding: var(--space-10) var(--space-8);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    color: var(--color-text);
+    text-align: center;
+    transform: translateY(12px);
+    transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.network.is-visible .network__card {
+    transform: none;
+}
+
+.network__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--space-4);
+    border-radius: 50%;
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.network__icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.network__title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+}
+
+.network__text {
+    margin: 0 0 var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--fs-small);
+    line-height: var(--lh-body);
+}
+
+.network__status {
+    min-height: 1.4em;
+    margin: var(--space-3) 0 0;
+    color: var(--color-text-subtle);
+    font-size: var(--fs-caption);
+}
+
+.network__retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 160px;
+    padding: var(--space-3) var(--space-6);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-standard),
+        transform var(--dur-fast) var(--ease-standard);
+}
+
+.network__retry:hover {
+    background: var(--color-accent-hover);
+}
+
+.network__retry:active {
+    transform: scale(0.97);
+}
+
+.network__retry[aria-busy="true"] {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+/* 4. Toast ---------------------------------------------------------------- */
+.site-toast {
+    position: fixed;
+    left: 50%;
+    bottom: var(--space-6);
+    z-index: var(--z-toast);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: calc(100% - 2rem);
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    box-shadow: var(--shadow-md);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 16px);
+    transition: opacity var(--dur-base) var(--ease-standard),
+        transform var(--dur-base) var(--ease-out),
+        visibility 0s linear var(--dur-base);
+}
+
+.site-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+}
+
+.site-toast::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+    box-shadow: 0 0 0 4px var(--color-success-bg);
+}
+
+/* 5. Reduced motion ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .loader__square {
+        animation: none;
+        opacity: 0.8;
+        transform: none;
+    }
+
+    .network,
+    .network__card,
+    .site-toast,
+    .js .loader {
+        transition-duration: 0.01ms;
+    }
+}

@@ -1,3 +1,8 @@
+/**
+ * admin.js — admin dashboard & settings behaviour: mobile sidebar, active
+ * link, animated counters, chart bars, toasts (data-toast buttons), the
+ * settings form and logout confirmation.
+ */
 (function () {
     "use strict";
 
@@ -10,13 +15,21 @@
         const openSidebar = () => {
             sidebar.classList.add("open");
             backdrop.classList.add("show");
+            menuBtn.setAttribute("aria-expanded", "true");
         };
         const closeSidebar = () => {
             sidebar.classList.remove("open");
             backdrop.classList.remove("show");
+            menuBtn.setAttribute("aria-expanded", "false");
         };
         menuBtn.addEventListener("click", openSidebar);
         backdrop.addEventListener("click", closeSidebar);
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && sidebar.classList.contains("open")) {
+                closeSidebar();
+                menuBtn.focus();
+            }
+        });
     }
 
     /* ================= SIDEBAR ACTIVE STATE ================= */
@@ -25,6 +38,7 @@
         const href = link.getAttribute("href");
         if (href && currentPath.endsWith(href.replace(/^\//, ""))) {
             link.classList.add("active");
+            link.setAttribute("aria-current", "page");
         }
     });
 
@@ -56,22 +70,23 @@
     }
 
     /* ================= CHART BAR GROW ================= */
-    const bars = document.querySelectorAll(".chart-bar");
+    // Heights live in data-value (percent); CSS transitions the growth.
+    const bars = document.querySelectorAll(".chart-bar[data-value]");
+    const grow = (bar) => { bar.style.height = (parseFloat(bar.dataset.value) || 0) + "%"; };
     if (bars.length) {
-        const barObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.height = entry.target.dataset.target || entry.target.style.height;
-                    barObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-        bars.forEach(bar => {
-            const target = bar.style.height;
-            bar.style.height = "0";
-            bar.dataset.target = target;
-            barObserver.observe(bar);
-        });
+        if ("IntersectionObserver" in window) {
+            const barObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        grow(entry.target);
+                        barObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            bars.forEach(bar => barObserver.observe(bar));
+        } else {
+            bars.forEach(grow);
+        }
     }
 
     /* ================= TOAST NOTIFICATIONS ================= */
@@ -79,15 +94,23 @@
     const toastText = document.getElementById("toastText");
     let toastTimer = null;
 
-    window.showToast = function (message, success = true) {
+    const showToast = function (message, success = true) {
         if (!toast) return;
         toastText.textContent = message;
-        toast.querySelector("i").className = success ? "uil uil-check-circle" : "uil uil-times-circle";
-        toast.querySelector("i").style.color = success ? "var(--admin-green)" : "var(--admin-red)";
+        const icon = toast.querySelector("i");
+        icon.className = success ? "uil uil-check-circle" : "uil uil-times-circle";
+        icon.setAttribute("aria-hidden", "true");
+        toast.classList.toggle("toast--error", !success);
         toast.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
     };
+
+    // buttons that just confirm an action: <button data-toast="message">
+    document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-toast]");
+        if (trigger) showToast(trigger.dataset.toast);
+    });
 
     /* ================= SETTINGS FORM ================= */
     const settingsForm = document.getElementById("settingsForm");
