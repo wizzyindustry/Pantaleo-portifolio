@@ -1,33 +1,37 @@
 /**
- * pins.mjs — Netlify Function serving the owner's latest Pinterest pins as JSON.
+ * api/pins.mjs — Vercel function serving the owner's latest Pinterest pins as JSON.
  *
  * GET /api/pins → { profile, pins: [{ id, url, title, alt, src236, src564,
  *                   src736, width, height, date }] }
  *
  * Pinterest has no token-free API and its public RSS feed can't be read from
- * the browser (no CORS), so this function reads the feed on Netlify's side.
+ * the browser (no CORS), so this function reads the feed on Vercel's side.
  * It also reads each pin's real pixel size from the small preview image so the
  * page can reserve the exact space (true ratio, no layout jump).
- * Netlify's CDN caches the answer for an hour; no packages are needed.
+ * Vercel's CDN caches the answer for an hour (s-maxage); no packages are needed.
  */
 
 const PINTEREST_USER = "panta_wizzy";
 const PROFILE_URL = "https://www.pinterest.com/" + PINTEREST_USER + "/";
 const FEED_URL = PROFILE_URL + "feed.rss";
-const FEED_TIMEOUT = 8000;
-const SIZE_TIMEOUT = 5000;
+/* Everything must finish inside Vercel's 10 s function limit: the feed gets up
+   to 7 s, the size lookups get what is left (max 3 s), else they are skipped */
+const DEADLINE = 9000;
+const FEED_TIMEOUT = 7000;
+const SIZE_TIMEOUT = 3000;
+const MIN_SIZE_TIME = 500;
 const DISPLAY_WIDTH = 736;
 
-export const config = { path: "/api/pins" };
-
-export default async function handler() {
+/* Vercel runs files in /api as functions; this one answers GET /api/pins */
+export async function GET() {
     try {
+        const start = Date.now();
         const xml = await fetchText(FEED_URL, FEED_TIMEOUT);
         const pins = parseFeed(xml);
-        await addSizes(pins);
+        const left = Math.min(SIZE_TIMEOUT, DEADLINE - (Date.now() - start));
+        if (left >= MIN_SIZE_TIME) await addSizes(pins, left);
         return json({ profile: PROFILE_URL, pins: pins }, 200, {
-            "Cache-Control": "public, max-age=600",
-            "Netlify-CDN-Cache-Control": "public, durable, max-age=3600, stale-while-revalidate=86400"
+            "Cache-Control": "public, max-age=600, s-maxage=3600, stale-while-revalidate=86400"
         });
     } catch (error) {
         return json({ error: "Could not load pins from Pinterest." }, 502, { "Cache-Control": "no-store" });
@@ -41,7 +45,8 @@ function json(body, status, headers) {
     });
 }
 
-async function fetchWithTimeout(url, timeout) {
+/* The timeout covers the whole request, body included (abort stops the stream too) */
+async function fetchWithTimeout(url, timeout, read) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     try {
@@ -50,14 +55,14 @@ async function fetchWithTimeout(url, timeout) {
             headers: { "User-Agent": "Mozilla/5.0 (portfolio pins function)" }
         });
         if (!response.ok) throw new Error(url + " responded " + response.status);
-        return response;
+        return await read(response);
     } finally {
         clearTimeout(timer);
     }
 }
 
-async function fetchText(url, timeout) {
-    return (await fetchWithTimeout(url, timeout)).text();
+function fetchText(url, timeout) {
+    return fetchWithTimeout(url, timeout, (response) => response.text());
 }
 
 /* ---- RSS parsing (the feed is small and regular; no XML library needed) --- */
@@ -162,11 +167,11 @@ function imageSize(buf) {
     return null;
 }
 
-async function addSizes(pins) {
+async function addSizes(pins, timeout) {
     await Promise.all(pins.map(async (pin) => {
         try {
-            const response = await fetchWithTimeout(pin.src236, SIZE_TIMEOUT);
-            const size = imageSize(Buffer.from(await response.arrayBuffer()));
+            const bytes = await fetchWithTimeout(pin.src236, timeout, (response) => response.arrayBuffer());
+            const size = imageSize(Buffer.from(bytes));
             if (size && size.width > 0 && size.height > 0) {
                 pin.width = DISPLAY_WIDTH;
                 pin.height = Math.round((DISPLAY_WIDTH * size.height) / size.width);

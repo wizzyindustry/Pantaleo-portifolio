@@ -1,8 +1,8 @@
 /**
  * pinterest.js — "From my Pinterest" masonry.
  *
- * Fills every [data-pinterest] block with pins from /api/pins (the Netlify
- * Function in netlify/functions/pins.mjs). Each pin keeps its own ratio: the
+ * Fills every [data-pinterest] block with pins from /api/pins (the Vercel
+ * function in api/pins.mjs). Each pin keeps its own ratio: the
  * function sends the real width/height so space is reserved before loading.
  * "View pin" shows on hover on large screens and is always visible on small
  * and touch screens (see the Pinterest block in css/style.css).
