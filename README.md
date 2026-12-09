@@ -74,8 +74,8 @@ portifolio/
 │   ├── whatsapp.html       # WhatsApp redirect page
 │   └── survey.html         # Client feedback survey (Swahili)
 ├── admin/                  # Admin dashboard & settings (demo)
-├── netlify/functions/
-│   └── pins.mjs            # Reads the Pinterest feed for /api/pins (runs on Netlify only)
+├── api/
+│   └── pins.mjs            # Vercel function: reads the Pinterest feed for /api/pins
 ├── assets/
 │   ├── icons/              # Brand icons & logo variations
 │   ├── images/             # Showcase artwork, project mockups & profile imagery
@@ -120,7 +120,7 @@ To explore this portfolio on your local machine:
    * Double-click `index.html` in your file explorer to open it directly in any modern browser, or
    * Use VS Code with the **Live Server** extension: right-click `index.html` and choose **"Open with Live Server"**.
 
-3. **Pinterest pins locally:** the pins come from a Netlify Function (`/api/pins`), which only runs on Netlify. With a plain local server the Pinterest sections show a "Try again" message; everything else works. To run the function locally too, use the [Netlify CLI](https://docs.netlify.com/cli/get-started/): `netlify dev`.
+3. **Pinterest pins locally:** the pins come from a Vercel function (`api/pins.mjs`, served at `/api/pins`), which only runs on Vercel. With a plain local server the Pinterest sections show a "Try again" message; everything else works. To run the function locally too, use the [Vercel CLI](https://vercel.com/docs/cli): `vercel dev`.
 
 ---
 
@@ -129,8 +129,8 @@ To explore this portfolio on your local machine:
 Have a project idea, need a brand makeover, or want to collaborate? Let's talk!
 
 * **Email:** [teshaemmanuel712@gmail.com](mailto:teshaemmanuel712@gmail.com)
-* **WhatsApp / Phone:** [+255 793 085 794](https://pantaleo-protifolio.netlify.app/pages/whatsapp)
-* **Portfolio Website:** [Emanuel Portifolio](https://pantaleo-protifolio.netlify.app) Explore the live site or clone the repo!
+* **WhatsApp / Phone:** [+255 793 085 794](https://www.pantawizzy.online/pages/whatsapp.html)
+* **Portfolio Website:** [Emanuel Portifolio](https://www.pantawizzy.online) Explore the live site or clone the repo!
 
 ---
 

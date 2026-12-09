@@ -20,6 +20,8 @@
     const API = "https://api.github.com/users/";
     const CACHE_TTL = 60 * 60 * 1000;
     const TIMEOUT = 10000;
+    const IMAGE_TIMEOUT = 8000;
+    const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
     /* Optional local screenshots, keyed by repo name (otherwise GitHub's preview) */
     const IMAGE_OVERRIDES = {
@@ -167,6 +169,29 @@
     }
 
     /* Branded cover under every image: seen while it loads, kept if it fails */
+    /* GitHub's preview service sometimes never answers: a hung image would keep
+       the page "loading". Give it IMAGE_TIMEOUT once it may have started
+       (lazy images only start loading then), else drop it and keep the cover. */
+    const slowHandlers = new WeakMap();
+    const imageObserver = "IntersectionObserver" in window
+        ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                imageObserver.unobserve(entry.target);
+                const img = entry.target;
+                setTimeout(function () {
+                    if (img.isConnected && !(img.complete && img.naturalWidth)) slowHandlers.get(img)();
+                }, IMAGE_TIMEOUT);
+            });
+        }, { rootMargin: "2500px 0px" }) // about where Chrome starts lazy images
+        : null;
+
+    function watchSlowImage(img, onSlow) {
+        if (!imageObserver) return;
+        slowHandlers.set(img, onSlow);
+        imageObserver.observe(img);
+    }
+
     function buildCover(repo, name) {
         const cover = el("div", "repo-cover");
         cover.setAttribute("aria-hidden", "true");
@@ -194,11 +219,15 @@
         img.decoding = "async";
         /* GitHub's preview service is slow and rate-limits bursts: if it fails,
            drop the image (and media.js's generic placeholder) to show the cover */
-        img.addEventListener("error", function () {
+        function dropImage() {
+            img.removeEventListener("error", dropImage);
+            img.src = BLANK; // changing src is what cancels a hung download
             img.remove();
             media.classList.remove("img-fallback");
-        });
+        }
+        img.addEventListener("error", dropImage);
         media.append(buildCover(repo, name), img);
+        if (!IMAGE_OVERRIDES[repo.name]) watchSlowImage(img, dropImage);
 
         const body = el("div", "project-card__body");
         const header = el("div", "project-card__header");
