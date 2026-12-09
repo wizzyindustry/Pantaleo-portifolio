@@ -92,6 +92,7 @@ portifolio/
 │   ├── network.js          # Offline screen & reconnect check
 │   ├── media.js            # Fallback for images that fail to load
 │   ├── gallery.js          # Gallery filters
+│   ├── github.js           # Live GitHub projects (home & work pages)
 │   ├── contact.js          # Contact form: validation, WhatsApp & email
 │   ├── qrcode.js           # QR code generator
 │   ├── whatsapp.js         # WhatsApp redirect

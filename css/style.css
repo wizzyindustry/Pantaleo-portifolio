@@ -961,6 +961,103 @@ ol[class] {
     margin-top: auto;
 }
 
+/* ---- GitHub repo card (built by js/github.js) -------------------------- */
+.repo-card__media {
+    aspect-ratio: 2 / 1; /* GitHub previews are 1200 × 600 */
+}
+
+.repo-card__media img {
+    position: absolute;
+    inset: 0;
+}
+
+/* Cover drawn under the preview image (shown while it loads or if it fails) */
+.repo-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    background:
+        radial-gradient(circle at 85% 15%, rgba(0, 208, 255, 0.28), transparent 55%),
+        linear-gradient(135deg, var(--navy-700), var(--navy-900));
+    text-align: center;
+}
+
+.repo-cover__icon {
+    color: var(--color-accent);
+    font-size: 2.25rem;
+    line-height: 1;
+}
+
+.repo-cover__name {
+    color: var(--color-text);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+}
+
+.repo-cover__lang {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border-accent);
+    border-radius: var(--radius-pill);
+    color: var(--cyan-300);
+    font-size: var(--fs-caption);
+}
+
+.repo-card__desc {
+    display: -webkit-box;
+    margin-bottom: var(--space-4);
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+}
+
+.repo-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    color: var(--color-text-subtle);
+    font-size: var(--fs-caption);
+    list-style: none;
+}
+
+.repo-card__meta-item i {
+    color: var(--color-accent);
+}
+
+.repos__status {
+    margin-top: var(--space-6);
+}
+
+/* Loading placeholders */
+.skeleton {
+    display: block;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-surface-3) 25%, var(--color-surface-2) 50%, var(--color-surface-3) 75%);
+    background-size: 200% 100%;
+}
+
+.project-card__media.skeleton {
+    border-radius: 0;
+}
+
+.skeleton--title { width: 60%; height: 1.5rem; margin-bottom: var(--space-4); }
+.skeleton--line { width: 100%; height: 0.875rem; margin-bottom: var(--space-3); }
+.skeleton--short { width: 40%; height: 0.875rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .skeleton {
+        animation: shimmer 1.4s linear infinite;
+    }
+}
+
 /* ---- Price card -------------------------------------------------------- */
 .price-card {
     padding: var(--space-8) var(--space-6);
@@ -1896,6 +1993,11 @@ textarea.field__input {
     to {
         clip-path: inset(0 0 0 0);
     }
+}
+
+@keyframes shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
 }
 
 @keyframes caret {

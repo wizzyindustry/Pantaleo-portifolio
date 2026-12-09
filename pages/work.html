@@ -41,6 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin>
+    <link rel="preconnect" href="https://api.github.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
     <link rel="stylesheet" href="/css/tokens.css">
@@ -53,6 +54,7 @@
     <script src="/js/scroll.js" defer></script>
     <script src="/js/reveal.js" defer></script>
     <script src="/js/media.js" defer></script>
+    <script src="/js/github.js" defer></script>
 </head>
 
 <body>
@@ -240,6 +242,27 @@
                             </div>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="github-projects" aria-labelledby="github-title">
+            <div class="container">
+                <header class="section-header section-header--center" data-reveal="fade-up">
+                    <span class="section-header__icon" aria-hidden="true"><i class="uil uil-github-alt"></i></span>
+                    <h2 id="github-title">GitHub Projects</h2>
+                    <p class="section-header__subtitle">Open-source apps, tools and websites I've built, straight from my
+                        GitHub.</p>
+                </header>
+
+                <div data-github-repos data-user="wizzyindustry" data-exclude="Pantaleo-portifolio" data-reveal="fade-up">
+                    <div class="grid grid--wide" data-repos-grid></div>
+                    <div class="sr-only repos__status" data-repos-status role="status"></div>
+                    <div class="actions mt-8">
+                        <a href="https://github.com/wizzyindustry" target="_blank" rel="noopener noreferrer"
+                            class="btn btn--secondary"><i class="uil uil-github-alt" aria-hidden="true"></i> View all on
+                            GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
                 </div>
             </div>
         </section>
